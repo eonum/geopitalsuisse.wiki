@@ -1,0 +1,13 @@
+# Setup
+
+1. Install node, npm, angularCli and mongoDB
+1. Start mongod
+1. Clone Repository
+1. Change to geopitalBackend
+1. npm install
+1. npm start -> The backend is now runnig
+1. change to geopitalFrontend
+1. npm install
+1. ng serve -> The frontend is now running.
+
+## Don't run npm install in the geopitalsuiss directory!
