@@ -11,3 +11,11 @@
 1. ng serve -> The frontend is now running.
 
 ## Don't run npm install in the geopitalsuiss directory!
+
+
+## URLS
+### Install Node on Ubuntu
+https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions
+### Install MongoDB on Ubuntu
+https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/
+You have to create the directory /data/db 
