@@ -27,6 +27,15 @@ var hostpitalSchema = Schema({
 * streetNumber: Nummer
 * plz: plz des Ortes
 * city: Stadt
+```javascript
+var addressSchema = new mongoose.Schema({
+    hospital: { type: Schema.Types.ObjectId, ref:'Hospital'},
+    street: String,
+    streetNumber: String,//A street number can contain a letter: 23a
+    plz: Number,
+    city: String
+});
+```
 
 # Zukünftige Entwicklung
 ## Umstieg auf csv Parser
