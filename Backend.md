@@ -15,6 +15,13 @@ Zeigt Informationen zu den Datensätzen
 * name : Name des Spitals
 * address : Adresse des Spitals als Objekt
 
+```javascript
+var hostpitalSchema = Schema({
+	year: {type: Number},
+  name: {type: String},
+  address: {type: Schema.Types.ObjectId, ref:'Address'}
+});
+```
 ## Address
 * street : Strasse
 * streetNumber: Nummer
