@@ -16,3 +16,14 @@ Zeigt Informationen zu den Datensätzen
 * address : Adresse des Spitals als Objekt
 
 ## Address
+* street : Strasse
+* streetNumber: Nummer
+* plz: plz des Ortes
+* city: Stadt
+
+# Zukünftige Entwicklung
+## Umstieg auf csv Parser
+Für ein einfacheres Handling der Dateien kann ein csv parser mit Script verwendet werden, der Aufwand die csv vorzubereiten ist gering, dafür kann das Skript transparenter arbeiten.
+
+## Geocoding für die Adressen
+Mittels Geocoding werden für sämtliche Adressen die dazugehörigen Koordinaten ermittelt.
