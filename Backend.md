@@ -77,3 +77,9 @@ Für ein einfacheres Handling der Dateien kann ein csv parser mit Script verwend
 
 ## Geocoding für die Adressen
 Mittels Geocoding werden für sämtliche Adressen die dazugehörigen Koordinaten ermittelt.
+
+# Konventionen
+Code reviews zeigten dass die Namesgebung der Methoden noch definiert werden sollte.
+## Naming
+* Methodennamen in Services und Controllers sollten nicht identisch sein.
+* 
