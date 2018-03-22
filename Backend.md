@@ -83,3 +83,7 @@ Code reviews zeigten dass die Namesgebung der Methoden noch definiert werden sol
 ## Naming
 * Methodennamen in Services und Controllers sollten nicht identisch sein.
 * 
+
+## Kommentare
+* Bei auskommentiertem Code muss eine Existenzberechtigung angegeben werden. Ansonsten wird Code gelöscht.
+* Code der nicht mehr verwendet werden sollte, muss mit DEPRECATED vor der Funktion kommentiert sein und ein Eintrag in der Console machen. 
