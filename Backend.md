@@ -5,6 +5,7 @@ Liefert Daten in json Format, die Daten kommen als
 * /api/geopital/dummy Liefert ein Json Array mit 3 Spitälern und deren Koordinaten
 * /api/hospital Liefert die Addresen der in der Datenbank vorhandenen Spitälern mit Addressen **DEPRECATED**
 * /api/hospital/id/dummy Liefert ein Spital mit einer Addresse zurück, id muss ersetzt werden mit 1,2 oder 3
+* /api/hospital/all/dummy Liefert alle Spitäler mit Adressen und Koordinaten
 
 ## API JSONs
 ### /geopital/dummy
