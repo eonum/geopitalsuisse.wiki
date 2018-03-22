@@ -6,6 +6,40 @@ Liefert Daten in json Format, die Daten kommen als
 * /api/hospital Liefert die Addresen der in der Datenbank vorhandenen Spitälern mit Addressen **DEPRECATED**
 * /api/hospital/id/dummy Liefert ein Spital mit einer Addresse zurück, id muss ersetzt werden mit 1,2 oder 3
 
+## API JSONs
+### /geopital/dummy
+```json
+status	200
+data	
+0	
+name	"Inselspital"
+coordinates	
+latitude	"46°56'52.7N"
+longitude	"7°25'29.2E"
+1	
+name	"Unispital Zürich"
+coordinates	
+latitude	"47°22'36.4N"
+longitude	"8°33'03.8E"
+2	
+name	"Unispital Basel"
+coordinates	
+latitude	"47°33'44.3N"
+longitude	"7°34'59.7E"
+message	"Succesfully received Dummys"
+```
+### /api/hospital/1/dummy
+```json
+status	200
+data	
+name	"Inselspital"
+address	
+street	"Freiburgstrasse"
+streetNumber	"8"
+plz	"3010"
+city	"Bern"
+message	"Succesfully received Dummys"
+```
 ## /mvc
 Zeigt Informationen zu den Datensätzen
 
