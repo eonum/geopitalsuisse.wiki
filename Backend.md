@@ -2,11 +2,11 @@
 ## /api
 Liefert Daten in json Format, die Daten kommen als 
 * /api/geopital Liefert zwei Dummy Hospitals mit Addressen **DEPRECATED**
-* /api/geopital/dummy Liefert ein Json Array mit 3 Spitälern und deren Koordinaten
+* /api/geopital/dummy Liefert ein Json Array mit 3 Spitälern und deren Koordinaten **DEPRECATED**
 * /api/hospital Liefert die Addresen der in der Datenbank vorhandenen Spitälern mit Addressen **DEPRECATED**
-* /api/hospital/id/dummy Liefert ein Spital mit einer Addresse zurück, id muss ersetzt werden mit 1,2 oder 3
+* /api/hospital/id/dummy Liefert ein Spital mit einer Addresse zurück, id muss ersetzt werden mit 1,2 oder 3 **DEPRECATED**
 * /api/hospital/public/dummy Liefert alle Spitäler mit Adressen und Koordinaten
-* /api/hospital/public/id[NUMBER]/dummy Liefert Spital mit id und allen dazugehörigen Attributen
+* /api/hospital/id[NUMBER]/dummy Liefert Spital mit id und allen dazugehörigen Attributen
 
 ## API JSONs
 ### /geopital/dummy
