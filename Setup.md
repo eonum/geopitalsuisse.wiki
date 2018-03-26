@@ -12,6 +12,10 @@
 
 ## Don't run npm install in the geopitalsuiss directory!
 
+# Getting data
+1. Empty your db
+1. run /mvc/init/hospitals
+1. run /mvc/init/coords
 
 ## URLS
 ### Install Node on Ubuntu
