@@ -55,9 +55,11 @@ Zeigt Informationen zu den Datensätzen
 
 ```javascript
 var hostpitalSchema = Schema({
-	year: {type: Number},
+  year: {type: Number},
   name: {type: String},
-  address: {type: Schema.Types.ObjectId, ref:'Address'}
+  address: {type: Schema.Types.ObjectId, ref:'Address'},
+  coordinates: {type : Schema.Types.ObjectId, ref: 'Coordinates'},
+  attributes: [{type: Schema.Types.ObjectId, ref: 'Attribute'}]
 });
 ```
 ## Address
@@ -74,13 +76,38 @@ var addressSchema = new mongoose.Schema({
     city: String
 });
 ```
-
+## Coordinates
+```javascript
+var coordinateSchema =  Schema({
+  hospital : {type : Schema.Types.ObjectId, ref:'Hospital'},
+  latitude: { type: String},
+  longitude: { type: String}
+});
+```
+## AttributeType
+```javascript
+var attributeTypeSchema = Schema({
+  code: {type : String},
+  name: {type : String, intl: true},
+  group: {type: String, intl: true}
+});
+```
+## Attribute
+```javascript
+var attributeSchema = Schema({
+  attributeType : {type : Schema.Types.ObjectId, ref: 'AttributeType'},
+  value: {type : String}
+});
+```
 # Zukünftige Entwicklung
-## Umstieg auf csv Parser
+## Umstieg auf csv Parser 
 Für ein einfacheres Handling der Dateien kann ein csv parser mit Script verwendet werden, der Aufwand die csv vorzubereiten ist gering, dafür kann das Skript transparenter arbeiten.
 
-## Geocoding für die Adressen
+## Geocoding für die Adressen **DONE**
 Mittels Geocoding werden für sämtliche Adressen die dazugehörigen Koordinaten ermittelt.
+
+## Attribute für Spitäler **DONE**
+Alle Attribute der Spitäler erfassen und Attributtypen mit mehrsprachigen Text erstellen.
 
 # Konventionen
 Code reviews zeigten dass die Namesgebung der Methoden noch definiert werden sollte.
