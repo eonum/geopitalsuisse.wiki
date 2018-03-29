@@ -1,10 +1,10 @@
 # Routen
 ## /api
-Liefert Daten in json Format, die Daten kommen als 
-* /api/geopital Liefert zwei Dummy Hospitals mit Addressen **DEPRECATED**
-* /api/geopital/dummy Liefert ein Json Array mit 3 Spitälern und deren Koordinaten **DEPRECATED**
-* /api/hospital Liefert die Addresen der in der Datenbank vorhandenen Spitälern mit Addressen **DEPRECATED**
-* /api/hospital/id/dummy Liefert ein Spital mit einer Addresse zurück, id muss ersetzt werden mit 1,2 oder 3 **DEPRECATED**
+Liefert Daten in json Format, die Daten kommen als json Array
+
+* /api/hospital/public/dummy Liefert dummy Spitäler mit Adressen und Koordinaten
+* /api/hospital/id[NUMBER]/dummy Liefert dummy Spital mit id und allen dazugehörigen Attributen
+
 * /api/hospital/public/dummy Liefert alle Spitäler mit Adressen und Koordinaten
 * /api/hospital/id[NUMBER]/dummy Liefert Spital mit id und allen dazugehörigen Attributen
 
@@ -44,6 +44,8 @@ message	"Succesfully received Dummys"
 ```
 ## /mvc
 Zeigt Informationen zu den Datensätzen
+
+* /mvc/init/start Erzeugt Datenbank mit 289 Spitälern, Adressen, Koordinaten und Attributen. Benötigt Internetverbindung für die Koordinaten. Das Init Skript hat keine DB Prüfung, man sollte zuvor die DB leeren.
 
 # Modelle
 ## Hospital
