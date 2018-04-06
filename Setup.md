@@ -14,7 +14,7 @@
 
 # Getting data
 1. Empty your db
-1. GET /mvc/init/start
+1. GET /mvc/init/start  **Needs connection to internet for coordinates**
 
 ## URLS
 ### Install Node on Ubuntu
