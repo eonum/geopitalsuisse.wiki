@@ -14,8 +14,7 @@
 
 # Getting data
 1. Empty your db
-1. run /mvc/init/hospitals
-1. run /mvc/init/coords
+1. GET /mvc/init/start
 
 ## URLS
 ### Install Node on Ubuntu
