@@ -5,8 +5,8 @@ Liefert Daten in json Format, die Daten kommen als json Array
 * /api/hospital/public/dummy Liefert dummy Spitäler mit Adressen und Koordinaten
 * /api/hospital/id[NUMBER]/dummy Liefert dummy Spital mit id und allen dazugehörigen Attributen
 
-* /api/hospital/public/dummy Liefert alle Spitäler mit Adressen und Koordinaten
-* /api/hospital/id[NUMBER]/dummy Liefert Spital mit id und allen dazugehörigen Attributen
+* /api/hospital/public Liefert alle Spitäler mit Adressen und Koordinaten
+* /api/hospital/id[NUMBER] Liefert Spital mit id und allen dazugehörigen Attributen
 
 ## API JSONs
 ### /geopital/dummy
