@@ -19,3 +19,4 @@ Here the user can upload an excel file with hospitals, addresses and attributes.
 * To identify attributes the system looks them up in the database, meaning no new attributes can be introduced by uploading them, they have to be introduced in the database first.
 Under the uploading feature is a list with all the uploaded files parsed in json. The user can choose a file to upload the data in the database.
 ## Code
+![Overview Code](https://github.com/eonum/geopitalsuisse/blob/master/images/code.PNG)
