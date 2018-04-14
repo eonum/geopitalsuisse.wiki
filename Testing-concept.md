@@ -17,10 +17,10 @@ Theese tests are written with Jasmin:
 * Testing objects of frontend and their interactions
 ## Usability test
 This product is focused on the **frontend part**. The usability test will determine if the webapp can be used without a manual.
-**Target group:** The target group are politicians, employees of insurance companies and every person who's insterested in hospital data. 
+* **Target group:** The target group are politicians, employees of insurance companies and every person who's insterested in hospital data. 
 **Form:** Basically the usability test contains the **use cases** of the requirements. The user stories will be rewritten to tasks.
-**Pass criterium:** If the majority of the test users can complete the tasks without help (manual) the test passes.
-**Due date:** 27.04.2018
+* **Pass criterium:** If the majority of the test users can complete the tasks without help (manual) the test passes.
+* **Due date:** 27.04.2018
 ## Functional test
 The customer is not set on a fix idea but lets us implement his ideas by best practice based on the requirements. In each customer meeting the functional tests take place by presenting the current status of the product and the evaluation of the customer.
 ## Not implemented tests
