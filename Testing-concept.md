@@ -8,8 +8,6 @@ The backend code has to be tested properly. The main purpose of the backend is t
 Theese tests are written with Jasmin:
 * Upload excel file and store it in database - tested with black box approach
 * Provide data for frontend (test API) - tested with black box approach
-## Installation test
-Before we transfer the product to the customer we test the installation. This test is not critical but may save us some trouble after the project is finished. To execute this test we will create an installation checklist, by following it and succeeding installing the product the test passes.
 ## GUI test
 The frontend will be tested separated from the backend. The purpose of the frontend is to pull data and display them on a geographical map.
 Theese tests are written with Jasmin:
@@ -23,6 +21,8 @@ This product is focused on the **frontend part**. The usability test will determ
 * **Due date:** 27.04.2018
 ## Functional test
 The customer is not set on a fix idea but lets us implement his ideas by best practice based on the requirements. In each customer meeting the functional tests take place by presenting the current status of the product and the evaluation of the customer.
+## Installation test
+Before we transfer the product to the customer we test the installation. This test is not critical but may save us some trouble after the project is finished. To execute this test we will create an installation checklist, by following it and succeeding installing the product the test passes.
 ## Not implemented tests
 * Unit test - the code/methods are not complex enough
 * Database test - we use mongoose for mongodb which makes database test obsolete
