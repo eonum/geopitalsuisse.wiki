@@ -3,7 +3,7 @@
 The product is separated in two parts, a Backend and a Frontend. They are completely non depended and only connected via the API. With this structure we will test backend, frontend and API individually.
 ## Code review
 During development the frontend and backend teams do code reviews to ensure the quality of the code and make testing easier.
-## Integration test
+## Integration test / Unit Test
 The backend code has to be tested properly. The main purpose of the backend is to deal with the data and send the data via API to the frontend.
 Theese tests are written with Jasmin:
 * Upload excel file and store it in database - tested with black box approach
@@ -24,7 +24,6 @@ The customer is not set on a fix idea but lets us implement his ideas by best pr
 ## Installation test
 Before we transfer the product to the customer we test the installation. This test is not critical but may save us some trouble after the project is finished. To execute this test we will create an installation checklist, by following it and succeeding installing the product the test passes.
 ## Not implemented tests
-* Unit test - the code/methods are not complex enough
 * Database test - we use mongoose for mongodb which makes database test obsolete
 * Stress test - the requirements do not expected more than 100 persons per day
-* Acceptance test - no such requirements
+* Acceptance test - no such requirements or covered by functional test
