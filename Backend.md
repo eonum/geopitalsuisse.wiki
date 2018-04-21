@@ -7,6 +7,7 @@ Liefert Daten in json Format, die Daten kommen als json Array
 
 * /api/hospital/public Liefert alle Spitäler mit Adressen und Koordinaten
 * /api/hospital/id[NUMBER] Liefert Spital mit id und allen dazugehörigen Attributen
+* /api/hospital/all/data Gibt alle Spitäler mit allen Informationen
 
 ## API JSONs
 ### /geopital/dummy
@@ -41,6 +42,33 @@ streetNumber	"8"
 plz	"3010"
 city	"Bern"
 message	"Succesfully received Dummys"
+```
+### /api/hospital/all/data
+```json
+status	200
+data	
+_id	"5adb400212048b3c0ccaa67d"
+name	"Inselspital"
+year	"2015"
+address	
+street	"Freiburgstrasse"
+streetNumber	"8"
+plz	"3010"
+city	"Bern"
+coordinates
+latitude "47.454653
+longitude "8.280527
+attributes
+value	"190798434"
+code	"AwBesold"
+name
+	de	"Personalaufwand"
+	fr	"Charges de personnel"
+	it	"Costi del personale"
+group
+	de	"Finanz­ und Betriebsdaten"
+	fr	"Finances et exploitation"
+	it	"Dati finanziari e d’esercizio"
 ```
 ## /mvc
 Zeigt Informationen zu den Datensätzen
