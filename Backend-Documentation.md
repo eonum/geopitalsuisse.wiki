@@ -12,6 +12,8 @@ For editing data and uploading new data the backend gets an user interface.
 ### See Hospitals
 Here the user can see all the hospitals in the database.
 TODO: Show the address, the coordinates and the attributes connected to the hospital.
+### Reload failed coordinates for hospitals
+Link to reload coordinates for hospitals that the geocoder failed before.
 ### Upload xlsx data file
 Here the user can upload an excel file with hospitals, addresses and attributes. The file should have only one sheet and the following structure:
 * The data is listed in columns with the first row as the title
