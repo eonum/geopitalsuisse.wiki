@@ -26,6 +26,7 @@
 # Allgemeines zu Angular
 * Die Angular Dokumentation gibt einen guten Überblick: `https://angular.io/docs`
 
+
 # Modules
 `Die grundlegenden Blöcke einer Angular Applikation sind die NgModules, diese beinhalten den Kompliationskontext für die Komponenten. Die NgModules fügen zusammengehörigen Code in funktionale Sets zusammen. Die komplette Applikation ist dann eine Kombination von NgModules. Jede Angular Applikation hat mindestens ein Modul, das Root Modul, welches das Bootstrapping ermöglicht. Typischerweise sind noch viele weitere Module vorhanden.`
 
@@ -49,11 +50,8 @@ import { HospitalComponent } from './components/hospital/hospital.component';
 import { DropdownComponent } from './components/dropdown/dropdown.component';
 import { CharacteristicsComponent } from './components/characteristics/characteristics.component';
 
-
 import {CharacteristicsService} from './services/characteristics.service';
 import {HospitalService} from "./services/hospital.service";
-
-
 
 @NgModule({
   declarations: [
