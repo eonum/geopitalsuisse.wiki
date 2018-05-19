@@ -1,5 +1,5 @@
-# OpenSteetMap installieren
+# OpenSteetMap
 
-# Leaflet installieren
+# Leaflet
 
-# Mapbox installieren
+# Mapbox
