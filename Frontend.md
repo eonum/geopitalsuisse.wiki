@@ -118,21 +118,21 @@ constructor(private http: HttpClient) {
 * Das folgende Beispiel zeigt den Code für die Auswahl des Universitätsspital (die weitere Logik geschieht im MapInitializer, Dokumentation für d3)
 
 ```javascript
-/** TypeScript */
+/** navbarComponent.ts */
   if (hospitalType == 'K111') {
     this.numUniSp = this.numUniSp+1;
     updateMap(this.numUniSp, this.numZentSp, this.numGrundVers, this.numPsychKl, this.numRehaKl, this.numSpezKl);
   }
 ```
 ```HTML
-<!-- HTML -->
+<!-- NavbarComponent.html -->
   <label class="container">Universitätsspitäler
      <input type="checkbox" checked="checked" (change)="selectHospitalType('K111')">
      <span class="checkmark1"></span>
   </label>
 ```
 ```CSS
-/* CSS */
+/* NavbarComponent.css */
 .checkmark1 {
   position: absolute;
   top: 0;
@@ -151,7 +151,8 @@ constructor(private http: HttpClient) {
 ```javascript
   /**
    * Loads all hospital data from backend with the help of hospitalService
-   * and gives it to the mapDrawer() function in mapInitializer.js
+   * and the Characteristics Service (for the attributes) and gives 
+   * it to the mapDrawer() and setNumAttributes() functions in mapInitializer.js
    */
   ngOnInit() {
     this.characteristicsService.getNumericalAttributes()
@@ -172,6 +173,21 @@ constructor(private http: HttpClient) {
         mapDrawer(this.hospitalsList);
       });
   }
+```
+* Im MapComponent.html wird die Karte initialisiert, welche im MapInitializer.js erstellt wird
+
+```HTML
+<!-- show map defined in mapInitializer.js on screen -->
+<div id="mapid" style="width: 100%; height: 100%; position: absolute"></div>
+* Zusätzlich werden im MapComponent.html noch alle Components aufgerufen, welche danach auf der Karte angezeigt werden
+```
+```HTML
+  <!-- shows navbar on the map -->
+  <app-navbar></app-navbar>
+  <!-- shows dropdown on the map -->
+  <app-dropdown></app-dropdown>
+  <!-- shows the characteristics on the map -->
+  <app-characteristics></app-characteristics>
 ```
 ```javascript
 ```
