@@ -72,6 +72,7 @@ constructor(private http: HttpClient) {
 
 ### Dropdown Component
 
+* Der Dropdown Component ist der mittlere Teil des rechten Menus
 * Im Dropdown Component werden die numerischen und kategoriellen Variablen weiterverarbeitet und in das Auswählfeld auf der rechten Seite des Bildschirmes geladen
 
 ```javascript
@@ -145,7 +146,32 @@ constructor(private http: HttpClient) {
 
 ### Map Component
 
+* Im Map Component wird die getAll() Funktion des Hospital Servies aufgerufen um die Spitäler mit allen Attributen zu laden
+* Zusätzlich werden aus dem Characteristics Service die numerischen Attribute geladen um die Grösse der Punkte auf der Karte zu bestimmen. Als Default Wert nehmen wir den Ertrag aus medizinischen Leistungen der jeweiligen Spitäler
 ```javascript
+  /**
+   * Loads all hospital data from backend with the help of hospitalService
+   * and gives it to the mapDrawer() function in mapInitializer.js
+   */
+  ngOnInit() {
+    this.characteristicsService.getNumericalAttributes()
+      .subscribe(attributes => {
+        this.numericalAttributes = attributes;
+        for (let i of this.numericalAttributes) {
+          if(this.numericalAttributes.code!=null){
+            if(this.numericalAttributes[i].code=="EtMedL"){
+              setNumAttribute(this.numericalAttributes[i]);
+            }
+          }
+        }
+      });
+
+    this.hospitalService.getAll()
+      .subscribe(hospitals => {
+        this.hospitalsList = hospitals;
+        mapDrawer(this.hospitalsList);
+      });
+  }
 ```
 ```javascript
 ```
