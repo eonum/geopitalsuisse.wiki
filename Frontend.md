@@ -28,7 +28,6 @@ constructor(private http: HttpClient) {
     return this.http.get<Hospital[]>('https://geopital.herokuapp.com/' + 'api/hospitals')
     .map(res => {
       return res as Hospital[]
-
     })
   }
 ```
@@ -38,6 +37,7 @@ constructor(private http: HttpClient) {
 * Im Characteristics Service laden wir die numerischen und kategoriellen Attribute getrennt um sie für die Attributauswahl bereitstellen zu können
 * Die numerischen Variablen bestimmen die Grösse der Punkte
 * Die kategoriellen Variablen bestimmen die Form
+* Weiterverarbeitung geschieht im Dropdown Component
 
 ```javascript
   /**
@@ -61,8 +61,31 @@ constructor(private http: HttpClient) {
 
 ## Components
 
+### Dropdown Component
+
+* Im Dropdown Component werden die numerischen und kategoriellen Variablen weiterverarbeitet und in das Auswählfeld auf der rechten Seite des Bildschirmes geladen
+
 ```javascript
+  /**
+   * Is called on init and loads the attribute-array from the backend.
+   * The attributes are stored in two arrays, one that contains all the
+   * numerical and the other that contains all categorical attributes
+   * The attributes are then displayed in the html.
+   */
+  ngOnInit() {
+    this.hospitalService.getCategoricalAttributes()
+      .subscribe(attributes => {
+        this.categoricalAttributes = attributes;
+      });
+
+      this.hospitalService.getNumericalAttributes()
+      .subscribe(attributes => {
+        this.numericalAttributes = attributes;
+      });
+  }
 ```
+
+
 ```javascript
 ```
 ```javascript
