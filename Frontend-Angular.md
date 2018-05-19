@@ -80,7 +80,7 @@ export class AppModule { }
 
 ```
 
-# Daten vom Backend holen
+# Daten vom Backend holen und verwenden
 
 * Die Daten werden über die Services in das Frontend geladen und danach in den dazugehörigen Komponenten aufgerufen.
 
