@@ -11,7 +11,7 @@
 * `cd test-app`
 * `ng serve`
 
-# Angular-cli verwenden
+# Angular/cli verwenden
 
 * Der Angular Client ist ein praktisches Tool um einfach neue Components, Services, Models etc. zu erstellen
 * **Der Angular Client wird folgendermassen global auf dem Computer installiert:**
