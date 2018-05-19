@@ -66,9 +66,9 @@ constructor(private http: HttpClient) {
 
 * Bei den Komponenten wird die Logik implementiert, welche direkt mit der View in Zusammenhang steht
 * Zu den Components gehören die TypeScript, HTML und CSS Files
-* TypeScript: Für die Logik
-* HTML: Für die View
-* CSS: Für das Design
+* **TypeScript:** Für die Logik
+* **HTML:** Für die View
+* **CSS:** Für das Design
 
 ### Dropdown Component
 
@@ -110,6 +110,38 @@ constructor(private http: HttpClient) {
 ```
 
 ### Navbar Component
+
+* Der Navbarkomponent ist der oberste Teil des Menus auf der rechten Seite
+* Hier können die Spitaltypen ausgewählt werden
+* Diese Navbar fungiert gleichzeitig als Legende, welche Farbe für welchen Spitaltyp gilt
+* Das folgende Beispiel zeigt den Code für die Auswahl des Universitätsspital (die weitere Logik geschieht im MapInitializer, Dokumentation für d3)
+
+```javascript
+/** TypeScript */
+  if (hospitalType == 'K111') {
+    this.numUniSp = this.numUniSp+1;
+    updateMap(this.numUniSp, this.numZentSp, this.numGrundVers, this.numPsychKl, this.numRehaKl, this.numSpezKl);
+  }
+```
+```HTML
+<!-- HTML -->
+  <label class="container">Universitätsspitäler
+     <input type="checkbox" checked="checked" (change)="selectHospitalType('K111')">
+     <span class="checkmark1"></span>
+  </label>
+```
+```CSS
+/* CSS */
+.checkmark1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color:#a82a2a;
+}
+```
+
 
 ### Map Component
 
