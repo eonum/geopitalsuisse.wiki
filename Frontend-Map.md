@@ -1,7 +1,7 @@
 # Karte erstellen
 * Unsere Karte wird im MapInitializer.js erstellt (dieses File befindet sich im Assets Ordner des Frontends)
 * Es ist eine **Openstreetmap** Karte mit einem selbst erstellten **Mapbox** Design
-* Die Karte wird danach im MapComponent.html aufgerufen
+
 ```javascript
   // defines map and sets default view when page is loaded
   map = L.map('mapid').setView([46.818188, 8.97512], 8);
@@ -15,8 +15,14 @@
     id: 'mapbox.streets'
   }).addTo(map);
 ```
-```javascript
+
+* Die Karte wird danach im MapComponent.html aufgerufen
+
+```HTML
+<!-- show map defined in mapInitializer.js on screen -->
+<div id="mapid" style="width: 100%; height: 100%; position: absolute"></div>
 ```
+
 ```javascript
 ```
 ```javascript
