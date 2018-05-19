@@ -23,6 +23,65 @@
 * `ng generate class hospital --type=model`
 * `ng genarate module hospital`
 
+# Allgemeines zu Angular
+* Die Angular Dokumentation gibt einen guten Überblick: `https://angular.io/docs`
+
+# Modules
+`Die grundlegenden Blöcke einer Angular Applikation sind die NgModules, diese beinhalten den Kompliationskontext für die Komponenten. Die NgModules fügen zusammengehörigen Code in funktionale Sets zusammen. Die komplette Applikation ist dann eine Kombination von NgModules. Jede Angular Applikation hat mindestens ein Modul, das Root Modul, welches das Bootstrapping ermöglicht. Typischerweise sind noch viele weitere Module vorhanden.`
+
+* Da wir in unserer Applikation nicht sehr viel verschiedene Componenten und Services brauchen haben wir keine zusätzlichen Module erstellt, es gibt jedoch vordefinierte Module, welche wir verwenden
+* Unser App-Modul ist fogendermassen aufgebaut:
+
+```javascript
+import {environment} from "../environments/environment";
+
+import {HttpClientModule} from '@angular/common/http';
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule, ApplicationRef } from '@angular/core';
+import { FormsModule} from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import {AppRoutingModule} from "./app-routing.module";
+
+import { AppComponent } from './app.component';
+import { MapsComponent } from './components/maps/maps.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { HospitalComponent } from './components/hospital/hospital.component';
+import { DropdownComponent } from './components/dropdown/dropdown.component';
+import { CharacteristicsComponent } from './components/characteristics/characteristics.component';
+
+
+import {CharacteristicsService} from './services/characteristics.service';
+import {HospitalService} from "./services/hospital.service";
+
+
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    MapsComponent,
+    NavbarComponent,
+    HospitalComponent,
+    DropdownComponent,
+    CharacteristicsComponent
+  ],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    CommonModule,
+    FormsModule,
+    AppRoutingModule,
+
+  ],
+  providers: [
+    CharacteristicsService,
+    HospitalService,
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+```
+
 # Daten vom Backend holen
 
 * Die Daten werden über die Services in das Frontend geladen und danach in den dazugehörigen Komponenten aufgerufen.
