@@ -1,7 +1,14 @@
-# Ein Angular Projekt erstellen
+# Installation
+* **Node.js** downloaden. Download und Installation von: `https://nodejs.org/en/`
+* **npm - Package Manager** (ist nach der Installation von Node.js dabei, verfügbar auf der Command Line
+* **Angular/cli**. Installation per Command Line: `npm install -g @angular/cli`
+* **Json-server**. Über die Command Line: `npm install -g json-server`
+* **IDE's**, welche Angular unterstützen: `Visual Studio Code` `Atom` `Webstorm`
 
-* `ng new PROJECT-NAME`
-* `cd PROJECT-NAME`
+# Testen der Umgebung
+
+* `ng new test-app`
+* `cd test-app`
 * `ng serve`
 
 # Angular-cli verwenden
