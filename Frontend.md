@@ -4,7 +4,10 @@
 
 ## Services
 
+* Die Services sind dafür da, aus verschiedenen Komponenten auf diese Funktionen/Methoden zugreifen zu können
+* Alle Logik, welche nicht direkt mit der View im Zusammenhang steht, werden in Services ausgelagert
 * Um die Daten im Service aus dem Backend zu holen wird hier der HttpClient verwendet, welcher auf die gewünschten URL's zugreift, wo sich die JSON befinden
+
 
 ```javascript
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -60,6 +63,12 @@ constructor(private http: HttpClient) {
 ```
 
 ## Components
+
+* Bei den Komponenten wird die Logik implementiert, welche direkt mit der View in Zusammenhang steht
+* Zu den Components gehören die TypeScript, HTML und CSS Files
+* TypeScript: Für die Logik
+* HTML: Für die View
+* CSS: Für das Design
 
 ### Dropdown Component
 
