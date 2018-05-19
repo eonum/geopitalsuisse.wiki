@@ -85,9 +85,25 @@ constructor(private http: HttpClient) {
   }
 ```
 
+* Im HTML werden dann die Daten auf diese Weise geladen (Beispiel für die kategoriellen Attribute
 
-```javascript
+```html
+<!-- first dropdown with categorical attributes -->
+  <div id="numAttr" class="dropdown" style="padding:5px;">
+    <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+      1. Attribut:
+    </button>
+    <div class="dropdown-menu">
+      <a class="dropdown-item" href="#" *ngFor="let attribute of categoricalAttributes" 
+         (click)="selectedNumAttribute(attribute)">{{ attribute.nameDE }}</a>
+    </div>
+  </div>
 ```
+
+### Navbar Component
+
+### Map Component
+
 ```javascript
 ```
 ```javascript
