@@ -38,8 +38,8 @@ constructor(private http: HttpClient) {
 ### Characteristics Service
 
 * Im Characteristics Service laden wir die numerischen und kategoriellen Attribute getrennt um sie für die Attributauswahl bereitstellen zu können
-* Die numerischen Variablen bestimmen die Grösse der Punkte
-* Die kategoriellen Variablen bestimmen die Form
+* Die **numerischen Attribute** bestimmen die Grösse der Punkte
+* Die **kategoriellen Attribute** bestimmen die Form
 * Weiterverarbeitung geschieht im Dropdown Component
 
 ```javascript
@@ -118,7 +118,7 @@ constructor(private http: HttpClient) {
 * Das folgende Beispiel zeigt den Code für die Auswahl des Universitätsspital (die weitere Logik geschieht im MapInitializer, Dokumentation für d3)
 
 ```javascript
-/** navbarComponent.ts */
+/** NavbarComponent.ts */
   if (hospitalType == 'K111') {
     this.numUniSp = this.numUniSp+1;
     updateMap(this.numUniSp, this.numZentSp, this.numGrundVers, this.numPsychKl, this.numRehaKl, this.numSpezKl);
@@ -174,13 +174,16 @@ constructor(private http: HttpClient) {
       });
   }
 ```
+
 * Im MapComponent.html wird die Karte initialisiert, welche im MapInitializer.js erstellt wird
 
 ```HTML
 <!-- show map defined in mapInitializer.js on screen -->
 <div id="mapid" style="width: 100%; height: 100%; position: absolute"></div>
-* Zusätzlich werden im MapComponent.html noch alle Components aufgerufen, welche danach auf der Karte angezeigt werden
 ```
+
+* Zusätzlich werden im MapComponent.html noch alle Components aufgerufen, welche danach auf der Karte angezeigt werden
+
 ```HTML
   <!-- shows navbar on the map -->
   <app-navbar></app-navbar>
@@ -189,6 +192,8 @@ constructor(private http: HttpClient) {
   <!-- shows the characteristics on the map -->
   <app-characteristics></app-characteristics>
 ```
-```javascript
-```
+
+## Visualisierung
+
+* Der Visualisierungs Teil wird in der Frontend D3 Dokumentation erläutert
 
