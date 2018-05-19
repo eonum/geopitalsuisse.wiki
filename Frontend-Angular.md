@@ -1,3 +1,21 @@
+# Ein Angular Projekt erstellen
+
+* `ng new PROJECT-NAME`
+* `cd PROJECT-NAME`
+* `ng serve`
+
+# Angular-cli verwenden
+
+* Der Angular Client ist ein praktisches Tool um einfach neue Components, Services, Models etc. zu erstellen
+* **Der Angular Client wird folgendermassen global auf dem Computer installiert:**
+* `npm install -g @angular/cli`
+
+* **Hier Beispiele für alle wichtigen Arten von Klassen in Angular:**
+* `ng generate service hospital`
+* `ng generate component hospital`
+* `ng generate class hospital --type=model`
+* `ng genarate module hospital`
+
 # Daten vom Backend holen
 
 * Die Daten werden über die Services in das Frontend geladen und danach in den dazugehörigen Komponenten aufgerufen.
