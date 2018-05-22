@@ -82,15 +82,15 @@ export class AppModule { }
 
 ```
 
-# Daten vom Backend holen und verwenden
+# Get the data from the Backend and use it
 
-* Die Daten werden über die Services in das Frontend geladen und danach in den dazugehörigen Komponenten aufgerufen.
+* The data is loaded with services and is used after that in the associated components
 
 ## Services
 
-* Die Services sind dafür da, aus verschiedenen Komponenten auf diese Funktionen/Methoden zugreifen zu können
-* Alle Logik, welche nicht direkt mit der View im Zusammenhang steht, werden in Services ausgelagert
-* Um die Daten im Service aus dem Backend zu holen wird hier der HttpClient verwendet, welcher auf die gewünschten URL's zugreift, wo sich die JSON befinden
+* The services are used to provide program logic that is used in different components
+* All the logic that is not in direct context with the view is outsourced in services
+* To retrieve the data in the service from the backend, the HttpClient is used, which accesses the desired URL's, where the JSONs are located
 
 
 ```javascript
