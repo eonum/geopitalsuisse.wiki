@@ -18,16 +18,9 @@
   }).addTo(map);
 ```
 
-* Die Karte wird danach im MapComponent.html aufgerufen
+* The map is then called in the MapComponent.html
 
 ```HTML
 <!-- show map defined in mapInitializer.js on screen -->
 <div id="mapid" style="width: 100%; height: 100%; position: absolute"></div>
-```
-
-```javascript
-```
-```javascript
-```
-```javascript
 ```
