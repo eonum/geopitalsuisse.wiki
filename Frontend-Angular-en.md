@@ -1,5 +1,5 @@
 # Installation
-* Download **Node.js**. Download and installation from: `https://nodejs.org/en/`
+* Download **Node.js**. Download and installation from: [https://nodejs.org/en/](https://nodejs.org/en/)
 * **npm - Package Manager** (is available after the installation of node on the command line)
 * **Angular/cli**. Installation from command line: `npm install -g @angular/cli`
 * **Json-server**. From command line: `npm install -g json-server`
@@ -10,6 +10,7 @@
 * `ng new test-app`
 * `cd test-app`
 * `ng serve`
+* The Frontend is accessible on: [http://localhost:4200](http://localhost:4200) 
 
 # Use the Angular/cli
 
@@ -25,7 +26,7 @@
 * Create a module `ng genarate module hospital`
 
 # General information Angular
-* This documentation shows a good overview: `https://angular.io/docs`
+* This documentation shows a good overview: [https://angular.io/docs](https://angular.io/docs)
 
 
 # Modules
