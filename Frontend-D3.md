@@ -105,7 +105,7 @@ function removeTooltip(d) {
 }
 ```
 
-## The inital circle colors
+## The inital circle color
 
 * The inital circle color is given by the hospital types
 * A part of this logic is implemented in the Navbar Component. See:[https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular](https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular)
@@ -137,8 +137,33 @@ function getCircleColour(d)  {
 
 
 ## The inital circle size
+
+* For the circle size we first need the max. value that we have in the numerical variables we use
+* To calculate this we have a for-loop that goes through the whole data
+
 ```javascript
+/**
+ * Returns the maximal value of the chosen numerical attribute
+ * @param hospitalData data which is displayed as a circle
+ * @returns {number} maximal radius of the chosen attribute
+ */
+function getMaxValue(hospitalData) {
+  var maxValue = 0;
+  // get max value of radius attribute (to calculate radius of circles)
+  for(var i=0; i<hospitalData.length; i++){
+    if(hospitalData[i]!=null && hospitalData[i].radius!=null){
+      if(hospitalData[i].radius>maxValue){
+        maxValue = hospitalData[i].radius;
+      }
+      else{
+        continue;
+      }
+    }
+  }
+  return maxValue;
+}
 ```
+
 ```javascript
 ```
 ```javascript
