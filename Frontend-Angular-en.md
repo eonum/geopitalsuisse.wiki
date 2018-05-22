@@ -104,7 +104,7 @@ constructor(private http: HttpClient) {
 
 ### Hospital Service
 
-* Im Hospital Service holen wir die Spitäler inklusive aller Daten, welche dazugehören (Adresse, Koordinaten, Attribute)
+* In the hospital services we get the hospitals with all corresponding data (addresses, coordinates, attributes)
 
 ```javascript
   /**
@@ -121,10 +121,11 @@ constructor(private http: HttpClient) {
 
 ### Characteristics Service
 
-* Im Characteristics Service laden wir die numerischen und kategoriellen Attribute getrennt um sie für die Attributauswahl bereitstellen zu können
-* Die **numerischen Attribute** bestimmen die Grösse der Punkte
-* Die **kategoriellen Attribute** bestimmen die Form
-* Weiterverarbeitung geschieht im Dropdown Component
+* In the characteristics service we load the numeric and the categorical attributes separated, to use them for the attribute selection
+* The **numerical attributes** determine the size of the points
+* The **categorical attribues** determine the shape
+* Further processing is happening in the dropdown component
+
 
 ```javascript
   /**
@@ -148,11 +149,12 @@ constructor(private http: HttpClient) {
 
 ## Components
 
-* Bei den Komponenten wird die Logik implementiert, welche direkt mit der View in Zusammenhang steht
+* In the components we have all logic implemented, which is in direct context to the view
 * Zu den Components gehören die TypeScript, HTML und CSS Files
-* **TypeScript:** Für die Logik
-* **HTML:** Für die View
-* **CSS:** Für das Design
+* A component includes a typescript, a HTML and a CSS file
+* **TypeScript:** For the logic
+* **HTML:** For the view
+* **CSS:** For the design
 
 ### Dropdown Component
 
