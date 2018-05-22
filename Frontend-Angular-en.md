@@ -87,6 +87,7 @@ export class AppModule { }
 
 * The models are used to define the data model for the data we use
 * In the models we define what type our attributes have (like numbers, strings, etc.)
+* It would be also possible to use interfaces instead
 * The following code shows our hospital model
 
 ```javascript
