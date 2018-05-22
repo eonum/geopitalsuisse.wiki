@@ -282,4 +282,4 @@ constructor(private http: HttpClient) {
 
 ## Visualization
 
-* The visualization part is explained in the Frontend D3 documentation
+* The visualization part is explained in the Frontend D3 documentation: [https://github.com/eonum/geopitalsuisse/wiki/Frontend-D3](https://github.com/eonum/geopitalsuisse/wiki/Frontend-D3)
