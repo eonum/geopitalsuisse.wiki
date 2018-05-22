@@ -229,11 +229,11 @@ constructor(private http: HttpClient) {
 }
 ```
 
-
 ### Map Component
 
-* Im Map Component wird die getAll() Funktion des Hospital Servies aufgerufen um die Spitäler mit allen Attributen zu laden
-* Zusätzlich werden aus dem Characteristics Service die numerischen Attribute geladen um die Grösse der Punkte auf der Karte zu bestimmen. Als Default Wert nehmen wir den Ertrag aus medizinischen Leistungen der jeweiligen Spitäler
+* In the Map Component the getAll() function of the Hospital Service is called to load the hospitals with all attributes
+* In addition, the Characteristics Service loads the numerical attributes to determine the size of the points on the map. By default, we take the income from medical services provided by the respective hospitals
+
 ```javascript
   /**
    * Loads all hospital data from backend with the help of hospitalService
@@ -261,14 +261,14 @@ constructor(private http: HttpClient) {
   }
 ```
 
-* Im MapComponent.html wird die Karte initialisiert, welche im MapInitializer.js erstellt wird
+* MapComponent.html initializes the map created in MapInitializer.js
 
 ```HTML
 <!-- show map defined in mapInitializer.js on screen -->
 <div id="mapid" style="width: 100%; height: 100%; position: absolute"></div>
 ```
 
-* Zusätzlich werden im MapComponent.html noch alle Components aufgerufen, welche danach auf der Karte angezeigt werden
+* In addition, in MapComponent.html all components are called, which are then displayed on the map
 
 ```HTML
   <!-- shows navbar on the map -->
@@ -279,6 +279,6 @@ constructor(private http: HttpClient) {
   <app-characteristics></app-characteristics>
 ```
 
-## Visualisierung
+## Visualization
 
-* Der Visualisierungs Teil wird in der Frontend D3 Dokumentation erläutert
+* The visualization part is explained in the Frontend D3 documentation
