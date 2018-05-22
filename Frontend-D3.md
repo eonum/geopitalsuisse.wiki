@@ -30,6 +30,39 @@
 
 # The Data Visualization
 
-## The map
+## The map and its layers
 
 * Creating the map is explained in the Frontend Map Documentation: [https://github.com/eonum/geopitalsuisse/wiki/Frontend-map](https://github.com/eonum/geopitalsuisse/wiki/Frontend-map)
+* That we can work on the map we put a Leaflet layer on it (see Frontend Map documentation)
+* The D3 part is now on a new layer on this Leaflet layer, called the SVG
+* 
+```javascript
+  // add SVG element to leaflet's overlay pane (group layers)
+  svg = d3.select(map.getPanes().overlayPane).append("svg").attr('id', 'circleSVG');
+```
+* We need the SVG element to adapt to our hospitals, that the range of the visible part is right
+* This is the function where we calculate the bounds of the SVG Layer
+
+```javascript
+  function calculateSVGBounds(hospitals) {
+    var xMax = 0;
+    var yMax = 0;
+    var heightPadding = 100;
+    var widthPadding = 300;
+    hospitals.forEach(function(d) {
+      xMax = Math.max(projectPoint(d.longitude, d.latitude).x, xMax);
+      yMax = Math.max(projectPoint(d.longitude, d.latitude).y, yMax);
+    });
+    svg
+      .style("left", 0)
+      .style("width", xMax + widthPadding)
+      .style("top", 0)
+      .style("height", yMax + heightPadding);
+  }
+```
+
+```javascript
+```
+
+```javascript
+```
