@@ -24,12 +24,13 @@
 * Create a model `ng generate class hospital --type=model`
 * Create a module `ng genarate module hospital`
 
-# Allgemeines zu Angular
-* Die Angular Dokumentation gibt einen guten Überblick: `https://angular.io/docs`
+# General information Angular
+* This documentation shows a good overview: `https://angular.io/docs`
 
 
 # Modules
-`Die grundlegenden Blöcke einer Angular Applikation sind die NgModules, diese beinhalten den Kompliationskontext für die Komponenten. Die NgModules fügen zusammengehörigen Code in funktionale Sets zusammen. Die komplette Applikation ist dann eine Kombination von NgModules. Jede Angular Applikation hat mindestens ein Modul, das Root Modul, welches das Bootstrapping ermöglicht. Typischerweise sind noch viele weitere Module vorhanden.`
+`
+The basic blocks of an Angular application are the NgModules, which contain the complication context for the components. The NgModules merge related code into functional sets. The complete application is then a combination of NgModules. Every Angular application has at least one module, the root module, which enables bootstrapping. Typically there are many more modules available.`
 
 * Da wir in unserer Applikation nicht sehr viel verschiedene Componenten und Services brauchen haben wir keine zusätzlichen Module erstellt, es gibt jedoch vordefinierte Module, welche wir verwenden
 * Unser App-Modul ist fogendermassen aufgebaut:
