@@ -168,12 +168,12 @@ constructor(private http: HttpClient) {
    * The attributes are then displayed in the html.
    */
   ngOnInit() {
-    this.hospitalService.getCategoricalAttributes()
+    this.characteristicsService.getCategoricalAttributes()
       .subscribe(attributes => {
         this.categoricalAttributes = attributes;
       });
 
-      this.hospitalService.getNumericalAttributes()
+    this.characteristicsService.getNumericalAttributes()
       .subscribe(attributes => {
         this.numericalAttributes = attributes;
       });
