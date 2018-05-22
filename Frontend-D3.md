@@ -6,9 +6,18 @@
 * The scripts that we use in the Javascript files we downloaded that we can access them directly from the assets folder
 
 ```javascript
-
+      "scripts": [
+        "../node_modules/jquery/dist/jquery.min.js",
+        "../node_modules/popper.js/dist/umd/popper.min.js",
+        "../node_modules/bootstrap/dist/js/bootstrap.min.js",
+        "assets/mapInitializer.js",
+        "assets/d3.min.js",
+        "assets/leaflet.js",
+        "assets/leafletAdd.js"
+      ],
 ```
 
 ```HTML
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+  <script src="http://labratrevenge.com/d3-tip/javascripts/d3.tip.v0.6.3.js"></script>
 ```
