@@ -1,6 +1,8 @@
-# Karte erstellen
-* Unsere Karte wird im MapInitializer.js erstellt (dieses File befindet sich im Assets Ordner des Frontends)
-* Es ist eine **Openstreetmap** Karte mit einem selbst erstellten **Mapbox** Design
+# Create the map
+
+* Our map is created in the MapInitializer.js (THis file is in the assets folder of the frontend)
+* Is's a **Openstreetmap** map with a self made **Mapbox** design
+* `L-tileLayer` puts a leaflet layer on the map, this layer we need that we can work with D3
 
 ```javascript
   // defines map and sets default view when page is loaded
