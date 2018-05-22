@@ -65,6 +65,7 @@
 
 * This tool-tip is shown when the users gets on a circle on the map
 * It then shows the name of the hospital that is there
+* This code snippet shows how the div for the tooltip is created (inital it's hidden)
 
 ```javascript
   // Define the div for the tooltip (used for mouseover functionality)
@@ -72,6 +73,8 @@
     .attr("class", "tooltip")
     .style("opacity", 0.0);
 ```
+
+* Here you have the code for the transition from hidden to visible
 
 ```javascript
 /**
@@ -88,6 +91,8 @@ function showTooltip(d) {
 }
 ```
 
+* Here the code for the transition from visible to hidden
+
 ```javascript
 /**
  * Let's the tooltip disappear when hovering out of a marker
@@ -99,6 +104,8 @@ function removeTooltip(d) {
         .style("opacity", 0);
 }
 ```
+
+
 
 ```javascript
 ```
