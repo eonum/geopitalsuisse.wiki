@@ -35,11 +35,12 @@
 * Creating the map is explained in the Frontend Map Documentation: [https://github.com/eonum/geopitalsuisse/wiki/Frontend-map](https://github.com/eonum/geopitalsuisse/wiki/Frontend-map)
 * That we can work on the map we put a Leaflet layer on it (see Frontend Map documentation)
 * The D3 part is now on a new layer on this Leaflet layer, called the SVG
-* 
+ 
 ```javascript
   // add SVG element to leaflet's overlay pane (group layers)
   svg = d3.select(map.getPanes().overlayPane).append("svg").attr('id', 'circleSVG');
 ```
+
 * We need the SVG element to adapt to our hospitals, that the range of the visible part is right
 * This is the function where we calculate the bounds of the SVG Layer
 
@@ -60,9 +61,50 @@
       .style("height", yMax + heightPadding);
   }
 ```
+## The Tool-Tip
+
+* This tool-tip is shown when the users gets on a circle on the map
+* It then shows the name of the hospital that is there
+
+```javascript
+  // Define the div for the tooltip (used for mouseover functionality)
+  div = d3.select("body").append("div")
+    .attr("class", "tooltip")
+    .style("opacity", 0.0);
+```
+
+```javascript
+/**
+ * Displays tooltip when hovering over a marker
+ * @param d data which is displayed as a circle
+ */
+function showTooltip(d) {
+  div.transition()
+        .duration(1)
+        .style("opacity", .98);
+      div.html(d.name)
+        .style("left", (d3.event.pageX) + "px")
+        .style("top", (d3.event.pageY - 0) + "px");
+}
+```
+
+```javascript
+/**
+ * Let's the tooltip disappear when hovering out of a marker
+ * @param d data which is displayed as a circle
+ */
+function removeTooltip(d) {
+  div.transition()
+        .duration(500)
+        .style("opacity", 0);
+}
+```
 
 ```javascript
 ```
-
+```javascript
+```
+```javascript
+```
 ```javascript
 ```
