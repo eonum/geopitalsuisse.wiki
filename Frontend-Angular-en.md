@@ -150,7 +150,6 @@ constructor(private http: HttpClient) {
 ## Components
 
 * In the components we have all logic implemented, which is in direct context to the view
-* Zu den Components gehören die TypeScript, HTML und CSS Files
 * A component includes a typescript, a HTML and a CSS file
 * **TypeScript:** For the logic
 * **HTML:** For the view
@@ -158,7 +157,7 @@ constructor(private http: HttpClient) {
 
 ### Dropdown Component
 
-* Der Dropdown Component ist der mittlere Teil des rechten Menus
+* The dropdown component is the middle part of the menu on the right side
 * Im Dropdown Component werden die numerischen und kategoriellen Variablen weiterverarbeitet und in das Auswählfeld auf der rechten Seite des Bildschirmes geladen
 
 ```javascript
