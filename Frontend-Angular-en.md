@@ -158,7 +158,7 @@ constructor(private http: HttpClient) {
 ### Dropdown Component
 
 * The dropdown component is the middle part of the menu on the right side
-* Im Dropdown Component werden die numerischen und kategoriellen Variablen weiterverarbeitet und in das Auswählfeld auf der rechten Seite des Bildschirmes geladen
+* In the dropdown component, the numerical and categorical variables are processed further and loaded into the selection field on the right side of the screen
 
 ```javascript
   /**
@@ -180,7 +180,7 @@ constructor(private http: HttpClient) {
   }
 ```
 
-* Im HTML werden dann die Daten auf diese Weise geladen (Beispiel für die kategoriellen Attribute
+* The data is then loaded in HTML in this way (example for the categorical attributes)
 
 ```html
 <!-- first dropdown with categorical attributes -->
@@ -197,10 +197,11 @@ constructor(private http: HttpClient) {
 
 ### Navbar Component
 
-* Der Navbarkomponent ist der oberste Teil des Menus auf der rechten Seite
-* Hier können die Spitaltypen ausgewählt werden
-* Diese Navbar fungiert gleichzeitig als Legende, welche Farbe für welchen Spitaltyp gilt
-* Das folgende Beispiel zeigt den Code für die Auswahl des Universitätsspital (die weitere Logik geschieht im MapInitializer, Dokumentation für d3)
+* The navbar component is the upper field in the menu on the right side
+* There the hospital types can be selected
+* This navbar also acts as a legend which color applies to which type of hospital
+* The following example shows the code for selecting the University Hospital (the further logic is done in MapInitializer, see documentation Frontend D3)
+
 
 ```javascript
 /** NavbarComponent.ts */
