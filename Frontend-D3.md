@@ -163,7 +163,30 @@ function getMaxValue(hospitalData) {
   return maxValue;
 }
 ```
+* Then we use this max. value to define the circle radius
 
+```javascript
+/**
+ * Gives markers different radius according to the numerical attribute
+ * @param d data which is displayed as a circle
+ * @returns {number} radius of the marker (according numerical attribute)
+ */
+function getCircleRadius(d, maxValue) {
+  var zoomLevel = map.getZoom();
+  if (d.radius == null) {
+    return 1*zoomLevel*zoomLevel/100; // circles with value 0 or without data have radius 2
+  } else {
+    return (Math.sqrt(d.radius/maxValue)*10+5)*zoomLevel*zoomLevel/100;
+  }
+}
+```
+
+
+
+```javascript
+```
+```javascript
+```
 ```javascript
 ```
 ```javascript
