@@ -83,6 +83,53 @@ export class AppModule { }
 
 ```
 
+# Models
+
+* The models are used to define the data model for the data we use
+* In the models we define what type our attributes have (like numbers, strings, etc.)
+* The following code shows our hospital model
+
+```javascript
+export class Hospital {
+
+  _id: String;
+  name: String;
+  streetAndNumber: String;
+  plzAndCity: String;
+  latitude: String;
+  longitude: String;
+
+
+  //attributes: any[];
+  hospital_attributes: {
+    value: String;
+    year: number;
+    code: String;
+  }
+
+  hospital_locations: {
+    name: String;
+    streetAndNumber: String;
+    plzAndCity: String;
+    latitude: String;
+    longitude: String;
+    la: String;
+    kanton: String;
+  }
+
+  constructor(){
+    this.name = "";
+    this.streetAndNumber = "";
+    this.plzAndCity = "";
+    this.latitude = "";
+    this.longitude = "";
+    this.hospital_attributes = { code: "", value: "", year: 0};
+    this.hospital_locations = {name: "", streetAndNumber: "", plzAndCity: "", latitude: "", longitude: "", la: "", kanton: ""}
+  }
+
+}
+```
+
 # Get the data from the Backend and use it
 
 * The data is loaded with services and is used after that in the associated components
