@@ -3,7 +3,7 @@
 ### Hospitals
 `/api/hospitals` - returns a json with all hospitals and their attributes as an array.
 
-`
+```
 [{"id":286,
 "name":"RehaClinic Baden",
 "streetAndNumber":"Bäderstrasse 16",
@@ -12,14 +12,14 @@
 "latitude":47.4787866,
 "hospital_attributes":[{"code":"KT","year":2016,"value":"AG"}]
 }]
-` 
+```
 
 ### AttributeTypes 
 `/api/attributeTypes` - returns a json with two attributeTypeArrays, one for strings and one for numberical attributeTypes
 
-`{"attribute_types_string":[{"id":543,"code":"Typ","category":"string","nameDE":"Spitaltyp, gemäss BFS Spitaltypologie","nameFR":"Type de l’établissement selon la typologie de l’OFS","nameIT":"Tipo di ospedale secondo la tipologia ospedaliera UST","created_at":"2018-05-22T15:02:04.086Z","updated_at":"2018-05-22T15:02:04.086Z"}],
+```{"attribute_types_string":[{"id":543,"code":"Typ","category":"string","nameDE":"Spitaltyp, gemäss BFS Spitaltypologie","nameFR":"Type de l’établissement selon la typologie de l’OFS","nameIT":"Tipo di ospedale secondo la tipologia ospedaliera UST","created_at":"2018-05-22T15:02:04.086Z","updated_at":"2018-05-22T15:02:04.086Z"}],
 "attribute_types_number":[{"id":548,"code":"AnzStand","category":"number","nameDE":"Anzahl Standorte","nameFR":"Nombre de sites","nameIT":"Numero di sedi"}}
-}`
+}```
 ## MVC
 For a easier usage of the backend there exists a simple mvc application for uploading and parsing the data.
 ### Uploads
