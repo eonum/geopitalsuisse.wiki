@@ -121,6 +121,6 @@ The backend is implemented for the following data  structure:
 * updated_at - datetime
 
 # Geocoder
-*We use the geocoder service from google with an API key. 
-*Limitations: 2500 request ervery day and 5 requests per second
-*Uses SSL
+* We use the geocoder service from google with an API key. 
+* Limitations: 2500 request ervery day and 5 requests per second
+* Uses SSL
