@@ -75,6 +75,47 @@ The backend is implemented for the following data  structure:
 * Attribute Types: The code of the attribute types is a combination of the rows "KZ-Code" and "Akt"
 * Hospitals: "Inst" -> Hospital name, "Adr" -> Hospital streetAndNumber, "Ort" -> Hospital zipCodeAndCity, the rest are attributes and get stored with the head line as code
 * Locations: "Standort" -> Location name, "Adr_Standort" -> Location streetAndNumber, "_Standort_Ort" -> Location zipCodeAndCity, "Inst" -> is the name of the connected hospital: Location hospital_id (The location is only stored if the address isn't the same as that of the connected hospital)
-Known issues:
+### Known issues:
 * In the given excel file the field do not behave the same. Some delete "-" and other don't. Therefor it can occur that there is no hospital found for a location or a location is saved even the hospital has the same address.
 * The BAG changes the excel file, which is our data source, some times. Therefor the backend has to be updated each time. Right now the newest data can't be uploaded. The attribute types loosed the row "Akt" and the repeated attribute types for every field are only listed once.
+
+# Models
+## Hospital
+* name - string
+* streetAndNumber - string
+* zipCodeAndCity - string
+* latitide - float
+* longitude - float
+* created_at - datetime
+* updated_at - datetime
+## HospitalLocation
+* name - string
+* kanton - string
+* streetAndNumber - string
+* zipCodeAndCity - string
+* latitude - float
+* longitude - float
+* la - string: Leistungsangebot
+* hospital_id - integer: to connect with the hospital
+* created_at - datetime
+* updated_at - datetime
+## HospitalAttribute
+* code - string
+* year - integer
+* value - string
+* hospital_id - integer: to connect with hospital
+* created_at - datetime
+* updated_at - datetime
+## AttributeType
+* code - string
+* category - string: if numeric or string, has to be "string" or "number"
+* nameDE - string
+* nameFR - string
+* nameIT - string
+* created_at - datetime
+* updated_at - datetime
+## Upload
+* name - string
+* attachment - string: 
+* created_at - datetime
+* updated_at - datetime
