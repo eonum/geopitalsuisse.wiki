@@ -53,3 +53,12 @@ For a easier usage of the backend there exists a simple mvc application for uplo
 ### Parses
 * `parsers/details` - accessible via `uploads/index`, parses the uploaded file and shows its sheets and the name of the file
 * `parsers/parse` - accessible via `parsers/details`,parses a selectet sheet of the uploaded file, shows its content and links to the modelparsers in the modelcontrollers.
+
+### Hospitals
+* `hospitals/index` - shows all saved hospitals
+* `hospitals/details` - accessible via `hospitals/index` shows all attributes of a hospital
+* `hospitals/parse` - POST, accessible via `parsers/parse` inserts all hospital from the selected file into the database with its attributes
+* `hospitals/coords` - geocodes all hospitals with their locations and saves the coordinates in a nummerical format
+* `hospitals/coords_single` - POST geocodes a hospital and saves the coordinates in a nummerical format 
+* `hospitals/edit` - accessible via `hospitals/details` gives functionality to delete the hospital
+* `hospitals/delete` - POST accessible via `hospitals/edit` deletes the hospital
