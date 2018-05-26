@@ -81,7 +81,7 @@ The backend is implemented for the following data  structure:
 
 # Models
 ## Hospital
-* name - string
+* name - string: **has to be unique**, **present**
 * streetAndNumber - string
 * zipCodeAndCity - string
 * latitide - float
@@ -89,25 +89,25 @@ The backend is implemented for the following data  structure:
 * created_at - datetime
 * updated_at - datetime
 ## HospitalLocation
-* name - string
+* name - string: **unique with streetAndNumber and zipCodeAndCity**, **present**
 * kanton - string
-* streetAndNumber - string
-* zipCodeAndCity - string
+* streetAndNumber - string: **unique with name and zipCodeAndCity**
+* zipCodeAndCity - string: **unique with name and streetAndNumber**
 * latitude - float
 * longitude - float
 * la - string: Leistungsangebot
-* hospital_id - integer: to connect with the hospital
+* hospital_id - integer: to connect with the hospital, **present**
 * created_at - datetime
 * updated_at - datetime
 ## HospitalAttribute
-* code - string
-* year - integer
-* value - string
-* hospital_id - integer: to connect with hospital
+* code - string: **unique with year and hospital_id**, **present**
+* year - integer: **unique with name and hospital_id**, **present**
+* value - string: **present**
+* hospital_id - integer: to connect with hospital: **unique with name and year**, **present**
 * created_at - datetime
 * updated_at - datetime
 ## AttributeType
-* code - string
+* code - string: **unique**
 * category - string: if numeric or string, has to be "string" or "number"
 * nameDE - string
 * nameFR - string
@@ -115,12 +115,56 @@ The backend is implemented for the following data  structure:
 * created_at - datetime
 * updated_at - datetime
 ## Upload
-* name - string
-* attachment - string: 
+* name - string: **present**
+* attachment - string
 * created_at - datetime
 * updated_at - datetime
 
 # Geocoder
-* We use the geocoder service from google with an API key. 
+* We use the geocoding service from google with an API key. A Google Geocoding API Key is free and can get requested here: https://developers.google.com/maps/documentation/geocoding/get-api-key?hl=de
 * Limitations: 2500 request ervery day and 5 requests per second
 * Uses SSL
+
+# Manual
+## How to upload a new file
+1. Download new excel file from https://www.bag.admin.ch/bag/de/home/service/zahlen-fakten/zahlen-fakten-zu-spitaelern/kennzahlen-der-schweizer-spitaeler.html
+2. Save file in the old format .xls
+3. Open app - it starts on `uploads/index`, so it is ready to upload. Otherwise click on "Uploads" on the menu
+4. Click on "New Upload" - Enter name for the file and choose the file with "Browse" - click on save
+5. The new uploaded file is listed now
+
+## How to store attribute types
+1. Click on "Uploads" on the menu
+2. Click on "Parse" next to the file name of which you want to store the attribute types
+3. All sheets of the file are listed, click on "Kennzahlen" (sheet name may have changed)
+4. All rows are listed, click on "Parse" to upload them to database - **Only Attributes Types with new Codes are stored**
+5. Click on "Attribute Types" on the menu to see all attribute types
+
+## How to store new hospitals and/or new values
+1. Click on "Uploads" on the menu
+2. Click on "Parse" next to the file name of which you want to store the hospitals
+3. All sheets of the file are listed, click on "KZ20??_KZP??" (sheet name may have changed)
+4. All rows are listed, click on "Parse" to upload them to database - **Only hospitals with new names are newly crated. Existing hospitals get new attribute values if the year is new. The year is read of the sheet name.**
+5. Click on "Hospitals" on the menu to see all hospitals
+
+## How to store hospital locations
+1. Click on "Uploads" on the menu
+2. Click on "Parse" next to the file name of which you want to store the hospitals
+3. All sheets of the file are listed, click on "Standorte *" (sheet name may have changed)
+4. All rows are listed, click on "Parse" to upload them to database - **Only new locations are stored. The location with the same address as the connected hospital don't get stored**
+5. Click on "Hospitals" on the menu to see all uploaded hospitals. Click on a hospital to see its locations.
+
+## How to geocode hospitals and locations
+1. Click on "Hospitals" on the menu
+2. To geocode all hospitals without coordinates and their locations click on "Geocode Hospitals"
+3. To geocode a single hospital, click on the hospital and then click on "Geocode" - **Only the hosptial gets coordinates, not the locations. This option is only available if the hospital is missing coordinates.**
+
+## How to delete a hospital
+1. Click on "Hospitals" on the menu
+2. Choose the hospital you want to delete
+3. Click on "Edit"
+4. The "Delete" button appears, click it
+
+## How to delete a file
+1. Click on "Uploads" on the menu
+2. Click on "Delete" next to the file you want to delete
