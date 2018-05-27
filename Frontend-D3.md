@@ -67,7 +67,25 @@
 * That the points are adapted to the new map size while the zoom we have to implement to calculate the bounds new
 * Then the points are drawn again on the map
 
+```javascript
+  // makes points invisible when user starts zooming
+  map.on('zoomstart', function () {
+    d3.select('#circleSVG').style('visibility', 'hidden');
+  });
 
+  // makes points visible again after user has finished zooming
+  map.on('zoomend', function() {
+    var maxValue = getMaxValue(hospitalData);
+    circles
+      .attr("cx", function(d) {return projectPoint(d.longitude, d.latitude).x})
+      .attr("cy", function(d) {return projectPoint(d.longitude, d.latitude).y})
+      .attr("r", function(d) {return getCircleRadius(d, maxValue)});
+
+    calculateSVGBounds(hospitalData);
+    d3.select('#circleSVG').style('visibility', 'visible');
+  });
+};
+```
 
 ## The Tool-Tip
 
