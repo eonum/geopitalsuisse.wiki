@@ -61,6 +61,14 @@
       .style("height", yMax + heightPadding);
   }
 ```
+
+### The zoom of the map
+
+* That the points are adapted to the new map size while the zoom we have to implement to calculate the bounds new
+* Then the points are drawn again on the map
+
+
+
 ## The Tool-Tip
 
 * This tool-tip is shown when the users gets on a circle on the map
@@ -186,7 +194,9 @@ function getCircleRadius(d, maxValue) {
 }
 ```
 
+
 ### The adapted circle size
+
 
 ## Filter the data
 
