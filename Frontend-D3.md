@@ -163,8 +163,6 @@ function getCircleColour(d)  {
 }
 ```
 
-### The adapted circle color
-
 ## The circle size
 
 ### The inital circle size
@@ -212,9 +210,77 @@ function getCircleRadius(d, maxValue) {
 }
 ```
 
+## Initialize the data
 
-### The adapted circle size
+* In this step we build up an array with the important informations
+* The data we use is filtered in this function
 
+```javascript
+/**
+ * Stores data in array for displaying it. Builds up array with the important information.
+ *
+ * @param data array that contains hospital information
+ * @param type type (from attributes) of hospitals that should be displayed
+ */
+function initData(data, type){
+
+  // initially empty array to be filled up with hospitals to be displayed on map
+  hospitalData = [];
+
+  for (var i = 0; i < data.length; i++){
+
+    // stores name, coordinates (latitude, longitude), size attribute value
+    // and type of each hospital in a variable to save in array
+    if(data[i].name!=null && data[i].latitude!=null && data[i].longitude!=null){
+      var hospitalName = data[i].name;
+      var latitude = data[i].latitude;
+      var longitude = data[i].longitude;
+
+      // access attributes of hospital
+      var attr = data[i].hospital_attributes;
+
+      // filters code attribute and saves it in variable
+      var sizeResult = attr.filter(function( obj ) {
+        return obj.code == currentNumAttribute.code;
+      });
+
+      // saves value of code attribute in variable
+      if(sizeResult[0]!=null && sizeResult[0].value!=null){
+        var sizeAttribute = Number(sizeResult[0].value);
+      } else {
+        continue;
+      }
+
+      // filters type attribute and saves it in variable
+      var typResult = attr.filter(function ( obj ) {
+        return obj.code == "Typ";
+      });
+
+      // saves value of type attribute in variable
+      if(typResult[0]!=null && typResult[0].value!=null){
+        var typAttribute = String(typResult[0].value);
+      } else {
+        continue;
+      }
+
+      // store only hospitals with right attribute type in array
+      // type "none" stands for default value (all hospitals)
+      for(var j = 0; j < type.length; j++){
+        if(type[j]!="none"){
+          if(typAttribute==type[j]){
+            var basicInformation = {longitude: longitude, latitude: latitude, name:hospitalName, radius: sizeAttribute, Typ: typAttribute};
+            hospitalData.push(basicInformation);
+          }
+        }
+        if(type[j]=="none"){
+          var basicInformation = {longitude: longitude, latitude: latitude, name:hospitalName, radius: sizeAttribute, Typ: typAttribute};
+          hospitalData.push(basicInformation);
+        }
+      }
+    }
+  }
+}
+```
 
 ## Filter the data
 
