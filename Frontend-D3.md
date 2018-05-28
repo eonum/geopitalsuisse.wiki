@@ -282,7 +282,54 @@ function initData(data, type){
 }
 ```
 
-## Filter the data
+## The circle drawing
+
+* In this steps the circles are drawn on the map and the tooltip that was explained before is called on the circles
+* This is a typical D3 implementation
+
+```javascript
+/**
+ * Draws circles on svg layer on map
+ *
+ * @param hospitalData data that is visualized as circles (with x- and y-coordinates and radius r)
+ */
+var initCircles = function(hospitalData){
+
+  // get maximal value of radius to calculate radius of circles
+  var maxValue = getMaxValue(hospitalData);
+
+  // define circles
+  circles = svg.selectAll('circle')
+    .data(hospitalData)
+    .enter()
+    .append('circle')
+    .style("fill-opacity", 0.7)
+    .attr("r", function(d){
+      return getCircleRadius(d, maxValue);
+    })
+    .attr('fill', function(d) {
+      return getCircleColour(d);
+    })
+    .attr('stroke', function(d) {
+      return getCircleBorderColour(d);
+    })
+    .attr("cx", function(d) {
+      return projectPoint(d.longitude, d.latitude).x;
+    })
+    .attr("cy", function(d) {
+      return projectPoint(d.longitude, d.latitude).y;
+    })
+    .on("mouseover", function(d) {
+      return showTooltip(d);
+    })
+    .on("mouseout", function(d) {
+      return removeTooltip(d);
+    })
+    .on("click", function(d) {
+      return callCharComponent(d);
+     })
+};
+```
 
 ### Numerical Attributes
 
@@ -293,8 +340,7 @@ function initData(data, type){
 ## 
 
 
-```javascript
-```
+
 ```javascript
 ```
 ```javascript
