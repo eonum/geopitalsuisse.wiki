@@ -331,21 +331,90 @@ var initCircles = function(hospitalData){
 };
 ```
 
-### Numerical Attributes
-
-### Categorical Attributes
-
-## Show the hospital profile
-
-## 
-
-
+## Update the map with new data
 
 ```javascript
+/**
+ * Updates map with new data
+ *
+ * For the next parameters: number of times checkbox was pressed
+ * --> since default is checked, even numbers (0,2,4,6, ...) mean that this type should be displayed
+ * @param numUniSp
+ * @param numZentSp
+ * @param numGrundVers
+ * @param numPsychKl
+ * @param numRehaKl
+ * @param numSpezKl
+ */
+var updateMap = function(numUniSp, numZentSp, numGrundVers, numPsychKl, numRehaKl, numSpezKl) {
+
+  var data;
+
+  // use only filtered hospitals (categorical attributes) but only if a filter is active
+  if(filteredHospitals[0]!="none"){
+    data = filteredHospitals;
+  }
+  else{
+    data = allHospitalData;
+  }
+
+  // remove circles that are already defined so we can initialize them again with other data
+  removeCircles();
+
+  // first empty type
+  type = [];
+
+  // build up data array
+  // even numbers of clicks mean that the checkbox is checked and hospitals with that type should be drawn
+  if ((numUniSp % 2) === 0) {
+    this.type.push("K111");
+  }
+  if((numZentSp % 2) === 0){
+    this.type.push("K112");
+  }
+  if((numGrundVers % 2) === 0){
+    this.type.push("K121", "K122", "K123");
+  }
+  if((numPsychKl % 2) === 0){
+    this.type.push("K211", "K212");
+  }
+  if((numRehaKl % 2) === 0){
+    this.type.push("K221");
+  }
+  if((numSpezKl % 2) === 0){
+    this.type.push("K231", "K232", "K233", "K234", "K235");
+  }
+
+  initData(data, this.type);
+
+  // draw circles with the data that is build above
+  initCircles(hospitalData);
+};
 ```
+
+### Update the circle radius
+
 ```javascript
-```
-```javascript
-```
-```javascript
+/**
+ * Updates the current numerical attribute for characteristics (Steckbrief)
+ * and initializes the change of circles' radius according to the chosen
+ * numerical attribute
+ * @param numericalAttribute selected numerical Attribute from Dropdown1
+ */
+var updateCircleRadius = function(numericalAttribute) {
+  currentNumAttribute = numericalAttribute;
+
+  var data;
+  if(filteredHospitals[0]!="none"){
+    data = filteredHospitals;
+  }
+  else{
+    data = allHospitalData;
+  }
+
+  removeCircles();
+  initData(data, this.type);
+  initCircles(hospitalData);
+  callCharComponent(selectedHospital);
+};
 ```
