@@ -418,3 +418,8 @@ var updateCircleRadius = function(numericalAttribute) {
   callCharComponent(selectedHospital);
 };
 ```
+
+## More
+
+* These are the main functions of the visualization
+* The other functions of the code are well documented in the 'mapinitializer.js'
