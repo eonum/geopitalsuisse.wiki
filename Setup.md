@@ -6,6 +6,10 @@
 1. npm install
 1. ng serve -> The frontend is now running.
 
+## Further informations
+
+* In the Frontend Angular Documentation you find a step by step explanation with all informations you need to work with Angular 4 or higher
+
 ## Don't run npm install in the geopitalsuiss directory!
 
 # Getting data
