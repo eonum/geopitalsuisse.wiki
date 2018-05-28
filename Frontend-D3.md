@@ -422,4 +422,4 @@ var updateCircleRadius = function(numericalAttribute) {
 ## More
 
 * These are the main functions of the visualization
-* The other functions of the code are well documented in the 'mapinitializer.js'
+* The other functions of the code are well documented in the `mapinitializer.js`
