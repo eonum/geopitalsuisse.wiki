@@ -172,7 +172,7 @@ constructor(private http: HttpClient) {
 
 * In the characteristics service we load the numeric and the categorical attributes separated, to use them for the attribute selection
 * The **numerical attributes** determine the size of the points
-* The **categorical attribues** determine the shape
+* The **categorical attributes** determine if the hospitals are displayed at all
 * Further processing is happening in the dropdown component
 
 
@@ -286,27 +286,25 @@ constructor(private http: HttpClient) {
 ```javascript
   /**
    * Loads all hospital data from backend with the help of hospitalService
-   * and the Characteristics Service (for the attributes) and gives 
-   * it to the mapDrawer() and setNumAttributes() functions in mapInitializer.js
+   * and gives it to the mapDrawer() function in mapInitializer.js
    */
   ngOnInit() {
     this.characteristicsService.getNumericalAttributes()
-      .subscribe(attributes => {
-        this.numericalAttributes = attributes;
-        for (let i of this.numericalAttributes) {
-          if(this.numericalAttributes.code!=null){
-            if(this.numericalAttributes[i].code=="EtMedL"){
-              setNumAttribute(this.numericalAttributes[i]);
-            }
-          }
-        }
-      });
+    .subscribe(x => {
+      this.numericalAttributes = x;
 
-    this.hospitalService.getAll()
-      .subscribe(hospitals => {
-        this.hospitalsList = hospitals;
-        mapDrawer(this.hospitalsList);
-      });
+      this.characteristicsService.getCategoricalAttributes()
+      .subscribe(y => {
+        this.categoricalAttributes = y;
+
+        this.hospitalService.getAll()
+        .subscribe(hospitals => {
+          this.hospitalsList = hospitals;
+          mapDrawer(this.hospitalsList, this.numericalAttributes, this.categoricalAttributes);
+        });
+
+      })
+    });
   }
 ```
 
