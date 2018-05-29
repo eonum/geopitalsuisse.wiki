@@ -21,6 +21,7 @@
 ```HTML
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
   <script src="http://labratrevenge.com/d3-tip/javascripts/d3.tip.v0.6.3.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 ```
 
 ## General Information D3
@@ -32,8 +33,26 @@
 
 ## The map and its layers
 
-* Creating the map is explained in the Frontend Map Documentation: [https://github.com/eonum/geopitalsuisse/wiki/Frontend-map](https://github.com/eonum/geopitalsuisse/wiki/Frontend-map)
-* That we can work on the map we put a Leaflet layer on it (see Frontend Map documentation)
+* The map gets initialized in the maps.component.ts and maps.component.html, like explained in the Frontend Map Documentation: [https://github.com/eonum/geopitalsuisse/wiki/Frontend-map](https://github.com/eonum/geopitalsuisse/wiki/Frontend-map)
+* There you'll find the function call of the **mapDrawer** function, which is defined in the **mapInitializer.js** file. Several initial actions according to the map and the necessary layers happens here:
+-> definition of the map and the default view
+```javascript
+  // defines map and sets default view when page is loaded
+  map = L.map('mapid').setView([46.818188, 8.97512], 8);
+```
+-> application of OpenStreetMap tiles and custom design using mapbox
+```javascript
+   // basic map using OpenStreetMap tiles with custom design using mapbox
+  L.tileLayer('https://api.mapbox.com/styles/v1/nathi/cjf8cggx93p3u2qrqrgwoh5nh/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoibmF0aGkiLCJhIjoiY2pmOGJ4ZXJmMXMyZDJ4bzRoYWRxbzhteCJ9.x2dbGjsVZTA9HLw6VWaQow', {
+    maxZoom: 18,
+    attribution: 'Map data &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors, ' +
+    '<a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
+    'Imagery © <a href="http://mapbox.com">Mapbox</a>',
+    id: 'mapbox.streets'
+  }).addTo(map);
+```
+-> initialization of the default data to be displayed as circles, tooltips, as input for the characteristics and the filter options
+
 * The D3 part is now on a new layer on this Leaflet layer, called the SVG
  
 ```javascript
