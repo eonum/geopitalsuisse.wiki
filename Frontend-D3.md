@@ -106,7 +106,7 @@ That the points are adapted to the new map size while the zoom we have to implem
 
 ## The default data on the map
 
-* The data to be displayed on the map get initialized in the **mapDrawer** function
+* After gathering the data by using services in the maps.component.ts, the initial data to be displayed on the map is defined in the **mapDrawer** function
 * All relevant information for the default visualization of the circles, the tooltips, the characteristics and the filter options are stored here as global variables
 
 
