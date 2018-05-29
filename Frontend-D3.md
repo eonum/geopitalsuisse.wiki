@@ -81,14 +81,8 @@ This is the function where we calculate the bounds of the SVG Layer:
       .style("height", yMax + heightPadding);
   }
 ```
--> initialization of the default data to be displayed as circles, tooltips, as input for the characteristics and the filter options
-
-
-
-### The zoom of the map
-
-* That the points are adapted to the new map size while the zoom we have to implement to calculate the bounds new
-* Then the points are drawn again on the map
+5. Zooming behaviour for the map and the SVG element.
+That the points are adapted to the new map size while the zoom we have to implement to calculate the bounds new. The points get invisible when zooming starts and visible again when zooming has finished. The points are drawn again on the map according the new calculation of the bounds.
 
 ```javascript
   // makes points invisible when user starts zooming
@@ -110,133 +104,18 @@ This is the function where we calculate the bounds of the SVG Layer:
 };
 ```
 
-## The Tool-Tip
+## The default data on the map
 
-* This tool-tip is shown when the users gets on a circle on the map
-* It then shows the name of the hospital that is there
-* This code snippet shows how the div for the tooltip is created (inital it's hidden)
+* The data to be displayed on the map get initialized in the **mapDrawer** function
+* All relevant information for the default visualization of the circles, the tooltips, the characteristics and the filter options are stored here as global variables
 
-```javascript
-  // Define the div for the tooltip (used for mouseover functionality)
-  div = d3.select("body").append("div")
-    .attr("class", "tooltip")
-    .style("opacity", 0.0);
-```
-
-* Here you have the code for the transition from hidden to visible
-
-```javascript
-/**
- * Displays tooltip when hovering over a marker
- * @param d data which is displayed as a circle
- */
-function showTooltip(d) {
-  div.transition()
-        .duration(1)
-        .style("opacity", .98);
-      div.html(d.name)
-        .style("left", (d3.event.pageX) + "px")
-        .style("top", (d3.event.pageY - 0) + "px");
-}
-```
-
-* Here the code for the transition from visible to hidden
-
-```javascript
-/**
- * Let's the tooltip disappear when hovering out of a marker
- * @param d data which is displayed as a circle
- */
-function removeTooltip(d) {
-  div.transition()
-        .duration(500)
-        .style("opacity", 0);
-}
-```
-
-## The circle color
-
-### The initial circle color
-
-* The inital circle color is given by the hospital types
-* A part of this logic is implemented in the Navbar Component. See:[https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular](https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular)
-* This is the code example to give the circles its fill color
-
-```javascript
-/**
- * Gives markers different color according to its type attribute
- * @param d data which is displayed as a circle
- * @returns {string} color of the marker (according to type)
- */
-function getCircleColour(d)  {
-  if (d.Typ == "K111") // Universitätspitäler
-    return ('#a82a2a');
-  if (d.Typ == "K112") // Zentrumsspitäler
-    return ('#a89f2a');
-  if (d.Typ == "K121" || d.Typ == "K122" || d.Typ == "K123") // Grundversorgung
-    return ('#2ca82a');
-  if (d.Typ == "K211" || d.Typ == "K212") // Psychiatrische Kliniken
-    return ('#2a8ea8');
-  if (d.Typ == "K221") // Rehabilitationskliniken
-    return ('#2c2aa8');
-  if (d.Typ == "K231" || d.Typ == "K232" || d.Typ == "K233" || d.Typ == "K234" || d.Typ == "K235") //Spezialkliniken
-    return ('#772aa8');
-  else
-    return ('#d633ff');
-}
-```
-
-## The circle size
-
-### The inital circle size
-
-* For the circle size we first need the max. value that we have in the numerical variables we use
-* To calculate this we have a for-loop that goes through the whole data
-
-```javascript
-/**
- * Returns the maximal value of the chosen numerical attribute
- * @param hospitalData data which is displayed as a circle
- * @returns {number} maximal radius of the chosen attribute
- */
-function getMaxValue(hospitalData) {
-  var maxValue = 0;
-  // get max value of radius attribute (to calculate radius of circles)
-  for(var i=0; i<hospitalData.length; i++){
-    if(hospitalData[i]!=null && hospitalData[i].radius!=null){
-      if(hospitalData[i].radius>maxValue){
-        maxValue = hospitalData[i].radius;
-      }
-      else{
-        continue;
-      }
-    }
-  }
-  return maxValue;
-}
-```
-* Then we use this max. value to define the circle radius
-
-```javascript
-/**
- * Gives markers different radius according to the numerical attribute
- * @param d data which is displayed as a circle
- * @returns {number} radius of the marker (according numerical attribute)
- */
-function getCircleRadius(d, maxValue) {
-  var zoomLevel = map.getZoom();
-  if (d.radius == null) {
-    return 1*zoomLevel*zoomLevel/100; // circles with value 0 or without data have radius 2
-  } else {
-    return (Math.sqrt(d.radius/maxValue)*10+5)*zoomLevel*zoomLevel/100;
-  }
-}
-```
 
 ## Initialize the data
 
-* In this step we build up an array with the important informations
-* The data we use is filtered in this function
+* The **initData** function builds up the data to be displayed
+* If there is no filter applied, the input data are all hospitals with the selected type.
+* If filter options are applied, the input data contains the filtered data set.
+* This function builds up an array with the hospitals to be displayed together with the according coordinates, the current numerical attribute and the according hospital type
 
 ```javascript
 /**
@@ -305,11 +184,12 @@ function initData(data, type){
 }
 ```
 
-## The circle drawing
+## The circles
 
-* In this steps the circles are drawn on the map and the tooltip that was explained before is called on the circles
+* The **initCircles** function draws the circles of the selected and filtered data
+* For every coordinate we display a circle with the radius according to the numerical value and the colour according to the hospital type
+* Additionally we prepare the tooltip (defined earlier in the mapDrawer function) and the characteristics for every coordinate
 * This is a typical D3 implementation
-
 ```javascript
 /**
  * Draws circles on svg layer on map
@@ -354,7 +234,167 @@ var initCircles = function(hospitalData){
 };
 ```
 
-## Update the map with new data
+### The inital circle size
+
+* The circle size represents the current numerical attribute of each hospital.
+* We use the maximum value of the current numerical attribute as normalization variable.
+* We extract the maximum value using a for-loop through the data set to be displayed.
+
+```javascript
+/**
+ * Returns the maximal value of the chosen numerical attribute
+ * @param hospitalData data which is displayed as a circle
+ * @returns {number} maximal radius of the chosen attribute
+ */
+function getMaxValue(hospitalData) {
+  var maxValue = 0;
+  // get max value of radius attribute (to calculate radius of circles)
+  for(var i=0; i<hospitalData.length; i++){
+    if(hospitalData[i]!=null && hospitalData[i].radius!=null){
+      if(hospitalData[i].radius>maxValue){
+        maxValue = hospitalData[i].radius;
+      }
+      else{
+        continue;
+      }
+    }
+  }
+  return maxValue;
+}
+```
+* Then we use this maximum value as an upper bound.
+* We chose the root-function to calculate the radius to model a nice distribution of the radius size.
+* If a numerical value is 0, we decided to display the circle with a significant smaller radius.
+* Additionally the radius depends on the zoomlevel, hence the radius "grows" when you zoom in and prevents having too small circles
+
+```javascript
+/**
+ * Gives markers different radius according to the numerical attribute
+ * @param d data which is displayed as a circle
+ * @returns {number} radius of the marker (according numerical attribute)
+ */
+function getCircleRadius(d, maxValue) {
+  var zoomLevel = map.getZoom();
+  if (d.radius == null) {
+    return 3*zoomLevel*zoomLevel/100; // circles with value 0 have radius 3
+  } else {
+    return (Math.sqrt(d.radius/maxValue)*10+5)*zoomLevel*zoomLevel/100;
+  }
+}
+```
+
+### The initial circle color
+
+* The inital circle color is given by the hospital types
+* A part of this logic is implemented in the Navbar Component. See:[https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular](https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular)
+* This is the code example to give the circles its fill color
+
+```javascript
+/**
+ * Gives markers different color according to its type attribute
+ * @param d data which is displayed as a circle
+ * @returns {string} color of the marker (according to type)
+ */
+function getCircleColour(d)  {
+  if (d.Typ == "K111") // Universitätspitäler
+    return ('#a82a2a');
+  if (d.Typ == "K112") // Zentrumsspitäler
+    return ('#a89f2a');
+  if (d.Typ == "K121" || d.Typ == "K122" || d.Typ == "K123") // Grundversorgung
+    return ('#2ca82a');
+  if (d.Typ == "K211" || d.Typ == "K212") // Psychiatrische Kliniken
+    return ('#2a8ea8');
+  if (d.Typ == "K221") // Rehabilitationskliniken
+    return ('#2c2aa8');
+  if (d.Typ == "K231" || d.Typ == "K232" || d.Typ == "K233" || d.Typ == "K234" || d.Typ == "K235") //Spezialkliniken
+    return ('#772aa8');
+  else
+    return ('#d633ff');
+}
+```
+
+### The Tool-Tip
+
+* This tool-tip is shown when the user hovers over a circle on the map
+* It then shows the name of the hospital that is there
+* The tool-tip is defined earlier in the **mapDrawer** function as a div (initially, it's hidden):
+
+```javascript
+  // Define the div for the tooltip (used for mouseover functionality)
+  div = d3.select("body").append("div")
+    .attr("class", "tooltip")
+    .style("opacity", 0.0);
+```
+
+* When you hover over a circle, this function makes the transition from hidden to visible:
+
+```javascript
+/**
+ * Displays tooltip when hovering over a marker
+ * @param d data which is displayed as a circle
+ */
+function showTooltip(d) {
+  div.transition()
+        .duration(1)
+        .style("opacity", .98);
+      div.html(d.name)
+        .style("left", (d3.event.pageX) + "px")
+        .style("top", (d3.event.pageY - 0) + "px");
+}
+```
+
+* When you leave the tool-tip, the transition goes back from visible to hidden:
+
+```javascript
+/**
+ * Let's the tooltip disappear when hovering out of a marker
+ * @param d data which is displayed as a circle
+ */
+function removeTooltip(d) {
+  div.transition()
+        .duration(500)
+        .style("opacity", 0);
+}
+```
+
+### The characteristics
+
+* When you click on a circle the characteristics of the selected hospital appears (characteristics-component)
+* The characteristics contain the name of the hospital, the address and the values of the current numerical and categorical attribute
+* The default data of the hospital (name, address, values) is defined in the **mapDrawer** function
+* After you select a hospital, the corresponding data is filtered and displayed in the characteristics.component.html using the HTML DOM method **document.getElementById()**, like in the following snippet:
+```javascript
+// displays the name and address of the clicked hospital in characteristics (Steckbrief)
+  document.getElementById('hospitalName').innerHTML = clickedHospital.name;
+  if (clickedHospitalData.streetAndNumber != null) {
+    document.getElementById('hospitalAddress').innerHTML = clickedHospitalData.streetAndNumber + "<br/>"
+    + clickedHospitalData.zipCodeAndCity;
+  } else {
+    document.getElementById('hospitalAddress').innerHTML = "" + clickedHospitalData.zipCodeAndCity;
+  }
+
+  // displays the values of the current numerical and categorical attribute of clicked hospital
+  if (sizeResult != null) {
+    document.getElementById('numericalAttributeName').innerHTML = currentNumAttribute.nameDE;
+    document.getElementById('numericalAttributeValue').innerHTML = sizeResult.value;
+  } else {
+    document.getElementById('numericalAttributeName').innerHTML = currentNumAttribute.nameDE;
+    document.getElementById('numericalAttributeValue').innerHTML = "Keine Daten";
+  }
+
+  if (catResult != null) {
+    document.getElementById('categoricalAttributeName').innerHTML = currentCatAttribute.nameDE;
+    document.getElementById('categoricalAttributeValue').innerHTML = catResult.value;
+  } else {
+    document.getElementById('categoricalAttributeName').innerHTML = currentCatAttribute.nameDE;
+    document.getElementById('categoricalAttributeValue').innerHTML = "Keine Daten";
+  }
+```
+
+## Update the map
+
+### Update after hospital type selection
+
 
 ```javascript
 /**
@@ -415,7 +455,7 @@ var updateMap = function(numUniSp, numZentSp, numGrundVers, numPsychKl, numRehaK
 };
 ```
 
-### Update the circle radius
+### Update after numerical attribute selection (Dropdown 2)
 
 ```javascript
 /**
@@ -440,6 +480,56 @@ var updateCircleRadius = function(numericalAttribute) {
   initCircles(hospitalData);
   callCharComponent(selectedHospital);
 };
+```
+### Update after categorical option selection (Dropdown 1)
+* In the first dropdown you can choose a categorical attribute and you'll find the according filter options below (categorial-component).
+* The function **showCatOptions** updates the display in the characteristics according to the selected categorical attribute. Furthermore it displays the options of the new selected categorical attribute.
+* Since the filter options work independent from each other, there is a reset of previous option selections. Hence if any circles have been hidden through a previous filter option, they appear again when you change the categorical attribute.
+```javascript
+/**
+ * Updates the current categorical attribute and the characteristics of the 
+ * selected hospital (Steckbrief), resets the previous selection of filter options
+ * and shows the new options for the selected categorical attribute
+ * @param categoricalAttribute selected categorical Attribute from Dropdown1
+ */
+var showCatOptions = function(categoricalAttribute) {
+  currentCatAttribute = categoricalAttribute;
+  callCharComponent(selectedHospital);
+  
+  // reset selection when changing the category
+  resetCheckBoxes();
+
+  updateCatOptions(categoricalAttribute);
+  filteredHospitals = ["none"];
+  removeCircles();
+  initData(allHospitalData, this.type);
+  initCircles(hospitalData);
+};
+```
+* When you select a filter option (categorial-component) all hospitals get filtered according to the selected options.
+* The current selection is globally stored as "checkBoxDictionary".
+* the filter function returns only those hospitals who contains one of the options who are selected according to the checkBoxDictionary which contains true and false values.
+```javascript
+/**
+ * Initializes the dataset for displaying only the hospitals according to the
+ * selected options from the categorical attributes.
+ * @param category the categorical attribute
+ * @param code the code of the selected/deselected option
+ */
+
+function updateCirclesFromSelection(category, code){
+
+  // toggle dictionary entry of selected/deselected checkbox, described by category and code
+  checkBoxDictionary[category][code] = !checkBoxDictionary[category][code]
+
+  // update the dataset of hospitals who match to the selected options
+  filteredHospitals = filter(allHospitalData, checkBoxDictionary);
+  initData(filteredHospitals, this.type);
+
+  //update circles accordingly
+  removeCircles();
+  initCircles(hospitalData);
+}
 ```
 
 ## More
