@@ -278,6 +278,62 @@ constructor(private http: HttpClient) {
 }
 ```
 
+### Categorical-Attributes Component
+
+* The categorical attributes component lists all these attributes
+* It defines the view for the sidebar menu
+
+```javascript
+  // all categorical codes
+  private CatCodeList = ["RForm", "Akt", "SL", "WB", "SA", "LA"];
+  // default category to show on loaded site
+  private DefaultCategory = {code:"RForm", nameDE:"Rechtsform", nameFR: "Forme juridique", nameIT: "Forma giuridica"}
+
+  // dictionaries with all options of the categorical codes,
+  // when an option is true it's selected, when false it's deselected
+  RformDict = {'R1':true, 'R2':true, 'R3':true, 'R4':true};
+  AktDict = {'A':true, 'B':true, 'P':true, 'R':true};
+  SLDict = {'IPS':true, 'NF':true};
+  WBDict = {'Arzt':true, 'BGs':true, 'MSt':true};
+  SADict = {'Angio':true, 'CC':true, 'CT':true, 'Dia':true,
+              'LB':true, 'Lito':true, 'MRI':true, 'PET':true};
+  LADict = {'Stat':true, 'Amb':true};
+
+  allDict = {'RForm':this.RformDict,
+              'Akt':this.AktDict,
+              'SL':this.SLDict,
+              'WB':this.WBDict,
+              'SA':this.SADict,
+              'LA':this.LADict};
+```
+
+* As an example from the HTML, the RForm (Rechtsform)
+
+```HTML
+    <div id="RForm">
+     <fieldset>
+        <div class="wrapper">
+          <label class="container"> R1: AG / GmbH
+            <input type="checkbox" name="checkbox" checked="checked" (change)="selectedCatValue('RForm','R1')">
+            <span  class="checkmark1"></span>
+          </label>
+          <label class="container"> R2: Verein / Stiftung
+            <input type="checkbox" name="checkbox" checked="checked" (change)="selectedCatValue('RForm','R2')">
+            <span class="checkmark1"></span>
+          </label>
+          <label class="container"> R3: Einzelfirma / Gesellschaft
+            <input type="checkbox" name="checkbox" checked="checked" (change)="selectedCatValue('RForm','R3')">
+            <span class="checkmark1"></span>
+          </label>
+          <label class="container"> R4: Öffentliches Unternehmen
+            <input type="checkbox" name="checkbox" checked="checked" (change)="selectedCatValue('RForm','R4')">
+            <span class="checkmark1"></span>
+          </label>
+      </div>
+     </fieldset>
+    </div>
+```
+
 ### Map Component
 
 * In the Map Component the getAll() function of the Hospital Service is called to load the hospitals with all attributes
