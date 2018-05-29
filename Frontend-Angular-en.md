@@ -334,6 +334,47 @@ constructor(private http: HttpClient) {
     </div>
 ```
 
+### Characteristics Component
+
+* The characteristics component is for the characteristics of the clicked hospitals
+* The logic is happening in the 'mapinitalizer.js'. but the view is defined here
+
+```HTML
+<div class="nav-bar-characteristics">
+  <nav id="char-container" class="navbar navbar-expand-lg navbar-dark bg-light">
+
+      <div id="characteristics">
+            <h5 id="hospitalName"></h5>
+            <div class="table-wrapper">
+            <table class="table table-responsive-md">
+              <thead class="mdb-color lighten-4">
+                <tr>
+                  <th></th>
+                  <th></th>
+                </tr>
+                </thead>
+              <tbody>
+                <tr>
+                  <td>Adresse:</td>
+                  <td id="hospitalAddress"></td>
+                </tr>
+                <tr>
+                    <td id="numericalAttributeName"></td>
+                    <td id="numericalAttributeValue"></td>
+                </tr>
+                <tr>
+                  <td id="categoricalAttributeName"></td>
+                  <td id="categoricalAttributeValue"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+    </div>
+
+  </nav>
+</div>
+```
+
 ### Map Component
 
 * In the Map Component the getAll() function of the Hospital Service is called to load the hospitals with all attributes
