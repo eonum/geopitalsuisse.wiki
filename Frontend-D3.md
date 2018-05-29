@@ -315,8 +315,7 @@ function getCircleColour(d)  {
 
 ### The Tool-Tip
 
-* This tool-tip is shown when the user hovers over a circle on the map
-* It then shows the name of the hospital that is there
+* This tool-tip is shown when the user hovers over a circle on the map and displays the name of the hospital
 * The tool-tip is defined earlier in the **mapDrawer** function as a div (initially, it's hidden):
 
 ```javascript
@@ -326,7 +325,7 @@ function getCircleColour(d)  {
     .style("opacity", 0.0);
 ```
 
-* When you hover over a circle, this function makes the transition from hidden to visible:
+* When you hover over a circle, this function is called and makes the transition from hidden to visible:
 
 ```javascript
 /**
@@ -343,7 +342,7 @@ function showTooltip(d) {
 }
 ```
 
-* When you leave the tool-tip, the transition goes back from visible to hidden:
+* When you exit the tool-tip, the transition goes back from visible to hidden:
 
 ```javascript
 /**
