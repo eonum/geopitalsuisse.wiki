@@ -361,7 +361,7 @@ function removeTooltip(d) {
 * When you click on a circle the characteristics of the selected hospital appears (characteristics-component)
 * The characteristics contain the name of the hospital, the address and the values of the current numerical and categorical attribute
 * The default data of the hospital (name, address, values) is defined in the **mapDrawer** function
-* After you select a hospital, the corresponding data is filtered and displayed in the characteristics.component.html using the HTML DOM method **document.getElementById()**, like in the following snippet:
+* After you select a hospital, the relevant data is filtered and displayed in the characteristics.component.html using the HTML DOM method **document.getElementById()**, like in the following snippet:
 ```javascript
 // displays the name and address of the clicked hospital in characteristics (Steckbrief)
   document.getElementById('hospitalName').innerHTML = clickedHospital.name;
