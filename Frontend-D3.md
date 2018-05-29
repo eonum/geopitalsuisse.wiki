@@ -234,7 +234,7 @@ var initCircles = function(hospitalData){
 };
 ```
 
-### The inital circle size
+### The circle radius
 
 * The circle size represents the current numerical attribute of each hospital.
 * We use the maximum value of the current numerical attribute as normalization variable.
@@ -283,7 +283,7 @@ function getCircleRadius(d, maxValue) {
 }
 ```
 
-### The initial circle color
+### The circle color
 
 * The inital circle color is given by the hospital types
 * A part of this logic is implemented in the Navbar Component. See:[https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular](https://github.com/eonum/geopitalsuisse/wiki/Frontend-angular)
