@@ -35,12 +35,13 @@
 
 * The map gets initialized in the maps.component.ts and maps.component.html, like explained in the Frontend Map Documentation: [https://github.com/eonum/geopitalsuisse/wiki/Frontend-map](https://github.com/eonum/geopitalsuisse/wiki/Frontend-map)
 * There you'll find the function call of the **mapDrawer** function, which is defined in the **mapInitializer.js** file. Several initial actions according to the map and the necessary layers happens here:
--> definition of the map and the default view
+
+1. definition of the map and the default view
 ```javascript
   // defines map and sets default view when page is loaded
   map = L.map('mapid').setView([46.818188, 8.97512], 8);
 ```
--> application of OpenStreetMap tiles and custom design using mapbox
+2. application of OpenStreetMap tiles and custom design using mapbox
 ```javascript
    // basic map using OpenStreetMap tiles with custom design using mapbox
   L.tileLayer('https://api.mapbox.com/styles/v1/nathi/cjf8cggx93p3u2qrqrgwoh5nh/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoibmF0aGkiLCJhIjoiY2pmOGJ4ZXJmMXMyZDJ4bzRoYWRxbzhteCJ9.x2dbGjsVZTA9HLw6VWaQow', {
@@ -51,17 +52,17 @@
     id: 'mapbox.streets'
   }).addTo(map);
 ```
--> initialization of the default data to be displayed as circles, tooltips, as input for the characteristics and the filter options
 
-* The D3 part is now on a new layer on this Leaflet layer, called the SVG
+3. That we can work on the map we put a Leaflet layer on it (see Frontend Map documentation).
+The D3 part is on a new layer on this Leaflet layer, called the SVG:
  
 ```javascript
   // add SVG element to leaflet's overlay pane (group layers)
   svg = d3.select(map.getPanes().overlayPane).append("svg").attr('id', 'circleSVG');
 ```
 
-* We need the SVG element to adapt to our hospitals, that the range of the visible part is right
-* This is the function where we calculate the bounds of the SVG Layer
+4. We need the SVG element to adapt to our hospitals, that the range of the visible part is right.
+This is the function where we calculate the bounds of the SVG Layer:
 
 ```javascript
   function calculateSVGBounds(hospitals) {
@@ -80,6 +81,9 @@
       .style("height", yMax + heightPadding);
   }
 ```
+-> initialization of the default data to be displayed as circles, tooltips, as input for the characteristics and the filter options
+
+
 
 ### The zoom of the map
 
