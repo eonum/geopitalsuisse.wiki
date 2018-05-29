@@ -1,6 +1,6 @@
 # Create the map
 
-* Our map is created in the MapInitializer.js (This file is in the assets folder of the Frontend)
+* Our map is created in the **mapInitializer.js** (This file is in the assets folder of the Frontend)
 * It's a **Openstreetmap** map with a self made **Mapbox** design
 * `L-tileLayer` puts a leaflet layer on the map, this layer we need that we can work with D3
 
