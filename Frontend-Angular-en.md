@@ -154,6 +154,7 @@ constructor(private http: HttpClient) {
 ### Hospital Service
 
 * In the hospital services we get the hospitals with all corresponding data (addresses, coordinates, attributes)
+* This shows the way how to access the backend with heroku
 
 ```javascript
   /**
@@ -167,6 +168,21 @@ constructor(private http: HttpClient) {
     })
   }
 ```
+* When you want to access the backend locally with the localhost you have to call this api
+
+```javascript
+  /**
+   * Gets all hospitals with all corresponding data (address, coordinates, attributes)
+   * @returns {Observable<Hospital[]>} data in form of the defined model Hospital
+   */
+  getAll(): Observable<Hospital[]> {
+    return this.http.get<Hospital[]>('http://localhost:3000/' + 'api/hospitals')
+    .map(res => {
+      return res as Hospital[]
+
+    })
+  }
+```
 
 ### Characteristics Service
 
@@ -174,7 +190,7 @@ constructor(private http: HttpClient) {
 * The **numerical attributes** determine the size of the points
 * The **categorical attributes** determine if the hospitals are displayed at all
 * Further processing is happening in the dropdown component
-
+* This shows again the way to access it with heroku
 
 ```javascript
   /**
@@ -190,6 +206,28 @@ constructor(private http: HttpClient) {
 
   getNumericalAttributes(): Observable<Attributes[]> {
     return this.http.get<Attributes[]>('https://geopital.herokuapp.com/' + 'api/attributeTypes')
+      .map(res => {
+        return res['attribute_types_number'] as Attributes[];
+      })
+  }
+```
+
+* And this is the way to access it through the localhost 
+
+```javascript
+  /**
+   * Gets all attributes which a hospital can have
+   * @returns {Observable<Attributes[]>} data in form of the defined model Attributes
+   */
+  getCategoricalAttributes(): Observable<Attributes[]> {
+    return this.http.get<Attributes[]>('http://localhost:3000/' + 'api/attributeTypes')
+      .map(res => {
+        return res['attribute_types_string'] as Attributes[];
+      })
+  }
+
+  getNumericalAttributes(): Observable<Attributes[]> {
+    return this.http.get<Attributes[]>('http://localhost:3000/' + 'api/attributeTypes')
       .map(res => {
         return res['attribute_types_number'] as Attributes[];
       })
