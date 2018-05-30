@@ -394,6 +394,10 @@ function removeTooltip(d) {
 
 ### Update after hospital type selection
 
+* The **updateMap** function updates the circles when you select or deselect different hospital types.
+* The functions is called when you click on a checkbox in the navbar-component.
+* The parameters are numbers which represent how often the different checkboxes have been clicked. The function checks for every hospital type, if the checkbox is selected (even number of clicks) or deselected (odd number of clicks) and if it's selected, the hospital type is used for the dataset to be displayed.
+* If there is an additional filter in use (from categorial-component), we only use the filtered hospitaldata, if there is no additional filter, we use the entire dataset of hospitals.
 
 ```javascript
 /**
