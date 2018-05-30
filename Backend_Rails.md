@@ -42,6 +42,27 @@
 }
 ```
 
+## Database
+When installing ruby on rails the SQLite database is included, to change the database to PostgreSQL see: https://www.digitalocean.com/community/tutorials/how-to-setup-ruby-on-rails-with-postgres. The code supports both databases because they're both relational databases using ActiveRecord as ORM (Object-Relational Mapping).
+### Data Input
+The data input gets stored in database in two stages:
+1. Upload Excel File: the excel file form BAG can be uploaded here `upload/new`
+2. Parse Sheet from uploaded file: three different sheets can get parsed to db "Kennzahlen", "KZ2016_KZP16", "Standorte 2016 KZP16" (the sheet names can vary). The parsing logic is found in the helper modules geopitalBackend/app/helpers => (hospitals_helper.rb, locations_helper.rb, attribute_types_helper.rb)
+
+For more information about how, see further down in section "Manual".
+
+### Data Output
+The frontend calls the data via two paths:
+1. `../api/hospitals` - this information is cached form the software to increase performance. With every change in the database the first call will take longer, for the cache has to be regenerated
+2. `../api/attributeTypes` - this information is read directly from database
+
+For more information about the sent json files see further up in section "API"
+
+## Code Structure
+* Orange Arrows: called by click (Frontend or Backend-Frontend)
+* Blue Arrows: Internal calls
+![Code Structure](https://github.com/eonum/geopitalsuisse/blob/master/images/code_structure.PNG)
+
 ## MVC
 For a easier usage of the backend there exists a simple mvc application for uploading and parsing the data.
 ### Uploads
