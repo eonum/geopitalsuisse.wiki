@@ -458,7 +458,7 @@ var updateMap = function(numUniSp, numZentSp, numGrundVers, numPsychKl, numRehaK
 * With the help of this dropdown the user can select a numerical attribute. The selected attribute defines the radius of each circle so the map must be updated each time a different attribute is selected.
 * The function updateCircleRadius is called with the selected numerical attribute as an argument.
 * The selected attribute is saved as the current numerical attribute which is globally initialized.
-* The first if-else-block makes sure that when no filter is selected the all hospitals are displayed.
+* The first if-else-block makes sure that when no filter is selected all hospitals are displayed.
 * The removeCircles function deletes the currently displayed circles so we can re-draw them with the help of the initData and initCircles functions according to the new numerical attribute.
 * In addition we update the displayed data of the currently selected attribute with the callCharComponent function.
 
