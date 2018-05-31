@@ -99,7 +99,7 @@ The backend is implemented for the following data  structure:
 * Locations: "Standort" -> Location name, "Adr_Standort" -> Location streetAndNumber, "_Standort_Ort" -> Location zipCodeAndCity, "Inst" -> is the name of the connected hospital: Location hospital_id (The location is only stored if the address isn't the same as that of the connected hospital)
 ### Known issues:
 * In the given excel file the field do not behave the same. Some delete "-" and other don't. Therefor it can occur that there is no hospital found for a location or a location is saved even the hospital has the same address.
-* The BAG changes the excel file, which is our data source, some times. Therefor the backend has to be updated each time. Right now the newest data can't be uploaded. The attribute types loosed the row "Akt" and the repeated attribute types for every field are only listed once.
+* The BAG changes the excel file, which is our data source, some times. Therefor the backend has to be updated each time. Right now the newest data can't be uploaded. The attribute types loosed the row "Akt" and the repeated attribute types for every field are only listed once. The data can be downloaded here: https://github.com/eonum/geopitalsuisse/blob/data/kzp16_old.xls
 
 # Models
 ## Hospital
