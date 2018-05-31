@@ -1,5 +1,6 @@
 # Routes
 ## Api
+At the moment the backend runs as a herokuapp and the frontend takes it's data from there. If you want to change the backend you have to edit the files: geopitalFrontend/src/app/services/characteristics.service.ts and geopitalFrontend/src/app/services/hospital.service.ts. You have to replace https://geopital.herokuapp.com with your own address. 
 ### Hospitals
 `/api/hospitals` - returns a json with all hospitals and their attributes as an array.
 
